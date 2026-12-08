@@ -61,3 +61,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Eliminación final de glows, blur y sombras neón */
 * { box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; text-shadow: none !important; }
+/* Logo ETEMEN Agenda en dos líneas (mismo estilo que el inicio) */
+.logo .logo-wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+.logo .logo-wordmark .name {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: 0.12em; font-size: 15px;
+}
+.logo .logo-wordmark .tagline {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper, #C4894A);
+}

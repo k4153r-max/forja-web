@@ -2,7 +2,7 @@
   const RUBROS = {
     salon: {
       titulo: "Salones & Spas",
-      familia: "Nexo · Servicios",
+      familia: "ETEMEN Agenda",
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/luna/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Sal%C3%B3n",
@@ -17,7 +17,7 @@
     },
     barberia: {
       titulo: "Barberías",
-      familia: "Nexo · Servicios",
+      familia: "ETEMEN Agenda",
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/atelier/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Barber%C3%ADa",
@@ -32,7 +32,7 @@
     },
     taller: {
       titulo: "Talleres Mecánicos",
-      familia: "Nexo · Servicios",
+      familia: "ETEMEN Agenda",
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/taller/",
       trial: "/contacto/?producto=Nexo+Taller&rubro=Taller",
@@ -47,7 +47,7 @@
     },
     ferreteria: {
       titulo: "Ferreterías",
-      familia: "Nexo · Comercio",
+      familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/ferreteria/",
       trial: "/contacto/?producto=Nexo+Ferreteria&rubro=Ferreter%C3%ADa",
@@ -62,7 +62,7 @@
     },
     minimarket: {
       titulo: "Minimarkets & Almacenes",
-      familia: "Nexo · Comercio",
+      familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/almacen/",
       trial: "/contacto/?producto=Nexo+Almacen&rubro=Minimarket",
@@ -77,7 +77,7 @@
     },
     botilleria: {
       titulo: "Botillerías",
-      familia: "Nexo · Comercio",
+      familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/botilleria/",
       trial: "/contacto/?producto=Nexo+Botilleria&rubro=Botiller%C3%ADa",
@@ -171,7 +171,7 @@
     posPayBtn.addEventListener("click", () => {
       ticketCount++;
       const currentTotal = posTotalEl ? posTotalEl.textContent : "$0";
-      alert(`✅ ¡TICKET № ${ticketCount} REGISTRADO EN CAJA NEXO!\n\nMonto Cobrado: ${currentTotal}\nMedio de Pago: Webpay / Transbank / Efectivo\nNotificación enviada por WhatsApp al cliente.`);
+      alert(`✅ ¡TICKET № ${ticketCount} REGISTRADO EN CAJA ETEMEN!\n\nMonto Cobrado: ${currentTotal}\nMedio de Pago: Webpay / Transbank / Efectivo\nNotificación enviada por WhatsApp al cliente.`);
       currentItems = [];
       renderPOS();
     });

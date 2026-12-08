@@ -1,4 +1,4 @@
-/* nexo-ai.js — Asistente IA de rubro para Nexo
+/* nexo-ai.js — Asistente IA de rubro para ETEMEN Agenda
    Llama a /api/nexo-ai en el Cloudflare Worker (la key NVIDIA vive como secret de Wrangler) */
 (() => {
   const AI_ENDPOINT = "https://api.etemen.cl/api/nexo-ai";
