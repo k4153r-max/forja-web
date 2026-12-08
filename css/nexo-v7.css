@@ -82,3 +82,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border); }
   .nav-links .nav-cta { margin-top: 12px; padding: 14px 16px; text-align: center; border-bottom: 0; }
 }
+
+/* Sin desborde horizontal en celular: las columnas de los grids pueden encogerse */
+@media (max-width: 900px) {
+  .hub-container > *, .roi-card > * { min-width: 0; }
+}
+@media (max-width: 480px) {
+  .roi-result-box { padding: 40px 20px; }
+  .roi-val { font-size: clamp(2.6rem, 15vw, 4.5rem); overflow-wrap: anywhere; }
+}
