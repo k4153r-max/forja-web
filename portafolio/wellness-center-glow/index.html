@@ -15,7 +15,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,600;62,800;100,400;100,600;100,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main-v9.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <style>.case-section ul{list-style:disc;padding-left:1.25em;margin:8px 0 12px}.case-section li{margin:4px 0}</style>
+  <style>
+  .case-section ul{list-style:disc;padding-left:1.25em;margin:8px 0 12px}
+  .case-section li{margin:4px 0}
+  .func-grid{display:grid;gap:14px;margin:18px 0 20px}
+  @media (min-width: 720px){.func-grid{grid-template-columns:1fr 1fr;gap:16px}}
+  .func-group{border:1px solid var(--rule-dim);border-left:2px solid var(--copper);padding:16px 18px 6px}
+  .func-group h3{font-size:1.02rem;margin:0 0 4px}
+  .func-group ul{margin-top:6px}
+  .func-group li::marker{color:var(--copper)}
+  .func-pronto{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);border:1px solid var(--copper);padding:1px 6px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -58,6 +68,78 @@
           <li>Pago fijo por servicio para cada profesional y liquidaciones.</li>
           <li>Ranking de clientas frecuentes y campañas por correo.</li>
         </ul>
+        <p>Todo lo que trae el sistema, por área:</p>
+        <div class="func-grid">
+          <div class="func-group">
+            <h3>Reservas online</h3>
+            <ul>
+              <li>Página web propia del negocio, donde la clienta reserva sola.</li>
+              <li>Elige servicio, profesional, fecha y hora, y ve solo las horas que de verdad están libres.</li>
+              <li>Cobro de abono o del total con Flow o Mercado Pago. La hora queda guardada 30 minutos mientras paga.</li>
+              <li>Lista de espera que avisa por WhatsApp si se libera una hora.</li>
+              <li>Link para que la clienta cancele su hora sola.</li>
+              <li>Confirmación por email y botón para agregar la cita a su calendario (Google o .ics).</li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Agenda y equipo</h3>
+            <ul>
+              <li>Agenda del local para crear, mover y editar citas, y cambiar su estado.</li>
+              <li>Horarios base, días bloqueados y bloqueos puntuales.</li>
+              <li>Profesionales con sus especialidades, ausencias y un panel con clave propia.</li>
+              <li>Link de agenda personal para cada profesional.</li>
+              <li>Sincronización con Google Calendar.</li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Clientas y ficha clínica</h3>
+            <ul>
+              <li>Base de clientas con historial, ranking de las más frecuentes, e importación y exportación.</li>
+              <li>Ficha clínica con antecedentes, registro de cada sesión, fotos y exportación a PDF.</li>
+              <li>Acceso de cada profesional a la ficha por un link propio.</li>
+              <li>Alertas por clienta.</li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Mensajes automáticos</h3>
+            <ul>
+              <li>Recordatorios de cita por WhatsApp y SMS, y avisos a Telegram.</li>
+              <li>Posventa por pasos según el tratamiento, con opción de darse de baja respondiendo NO.</li>
+              <li>Pedido de reseña y encuesta de satisfacción.</li>
+              <li>Campañas y saludos de cumpleaños.</li>
+              <li>Tope diario y horario de envío para cuidar el número de WhatsApp.</li>
+              <li>Seguimiento de consultas que no terminan en reserva. <span class="func-pronto">Próximamente</span></li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Plata</h3>
+            <ul>
+              <li>Caja de ingresos y gastos, cobros por cita y links de pago.</li>
+              <li>Cierre de caja exportable a Excel o CSV.</li>
+              <li>Liquidación y pago a profesionales.</li>
+              <li>Reportes de ventas y de pacientes atendidas.</li>
+              <li>Inventario de productos.</li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Web y marketing</h3>
+            <ul>
+              <li>Página de inicio, blog, preguntas frecuentes, galería y contacto, editables desde el panel.</li>
+              <li>Páginas optimizadas para Google, con sitemap y páginas por servicio.</li>
+              <li>Estadísticas de visitas a la página de reservas.</li>
+            </ul>
+          </div>
+          <div class="func-group">
+            <h3>Otros</h3>
+            <ul>
+              <li>Panel con indicadores del negocio.</li>
+              <li>Respaldos descargables o por email.</li>
+              <li>Notificaciones push.</li>
+              <li>Registro de errores.</li>
+              <li>Asistente de configuración inicial.</li>
+            </ul>
+          </div>
+        </div>
         <p>Funciona en celular, tablet y computador. No publicamos datos de clientas ni credenciales.</p>
       </article>
       <article class="case-section">
