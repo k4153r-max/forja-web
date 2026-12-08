@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,600;62,800;100,400;100,600;100,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/main-v9.css">
+  <link rel="stylesheet" href="/css/venta-v1.css" data-venta>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -26,6 +27,7 @@
       <nav class="nav-links" aria-label="Principal">
         <a href="/">Inicio</a>
         <a href="/nexo/">ETEMEN Agenda</a>
+        <a href="/nexo/salones/">Salones</a>
         <a href="/hojear/">Hojear</a>
         <a href="/portafolio/">Casos</a>
         <a href="/contacto/" class="active nav-cta">Contacto</a>
@@ -51,6 +53,9 @@
             <label for="correo">Correo</label>
             <input id="correo" name="correo" type="email" required maxlength="254" autocomplete="email">
 
+            <label for="telefono">Teléfono o WhatsApp (opcional)</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="40" autocomplete="tel">
+
             <label for="empresa">Empresa o local</label>
             <input id="empresa" name="empresa" type="text" maxlength="160" autocomplete="organization">
 
@@ -68,21 +73,27 @@
               <option>No aplica</option>
             </select>
 
-            <label for="producto">Producto o Servicio</label>
+            <label for="producto">Producto o servicio</label>
             <select id="producto" name="producto" required>
               <option value="General">Consulta general</option>
-              <option value="Desarrollo Web">Desarrollo Web &amp; Sitios a Medida</option>
-              <option value="Nexo Trial">ETEMEN Agenda — prueba 14 días</option>
-              <option value="Nexo">ETEMEN Agenda — general</option>
-              <option value="Nexo Servicios">ETEMEN Agenda</option>
-              <option value="Nexo Taller">ETEMEN Talleres</option>
-              <option value="Nexo Comercio">ETEMEN Comercio</option>
-              <option value="Nexo Ferreteria">ETEMEN Comercio · Ferretería</option>
-              <option value="Nexo Almacen">ETEMEN Comercio · Minimarket</option>
-              <option value="Nexo Botilleria">ETEMEN Comercio · Botillería</option>
-              <option value="Hojear">Hojear</option>
-              <option value="Hojear Plus">Hojear Plus</option>
-              <option value="indago">indago</option>
+              <optgroup label="ETEMEN Agenda">
+                <option value="Nexo Trial">Prueba de 14 días</option>
+                <option value="Nexo Servicios">Salón, spa o barbería</option>
+                <option value="Nexo Taller">Taller</option>
+                <option value="Nexo">Otra consulta de agenda</option>
+              </optgroup>
+              <optgroup label="ETEMEN Comercio">
+                <option value="Nexo Comercio">Comercio en general</option>
+                <option value="Nexo Ferreteria">Ferretería</option>
+                <option value="Nexo Almacen">Minimarket</option>
+                <option value="Nexo Botilleria">Botillería</option>
+              </optgroup>
+              <optgroup label="Otros">
+                <option value="Desarrollo Web">Desarrollo web y sitios a medida</option>
+                <option value="Hojear">Hojear</option>
+                <option value="Hojear Plus">Hojear Plus</option>
+                <option value="indago">indago</option>
+              </optgroup>
             </select>
 
             <label for="mensaje">Mensaje</label>
@@ -99,7 +110,7 @@
           <h3>Canal directo</h3>
           <p><a href="mailto:hola@etemen.cl">hola@etemen.cl</a><br>Menos de 24 horas hábiles.</p>
           <h3>ETEMEN Agenda</h3>
-          <p><a href="/nexo/#flujo">Elegir rubro</a></p>
+          <p><a href="/nexo/salones/">Salones y estética</a><br><a href="/nexo/#flujo">Elegir rubro</a></p>
           <h3>Estado</h3>
           <p><a href="https://stats.uptimerobot.com/z6bYAoGxq6" target="_blank" rel="noopener">Monitoreo público</a></p>
         </aside>
@@ -114,7 +125,7 @@
       </div>
     </div>
   </footer>
-  <script src="/js/site.js?v=3"></script>
-  <script src="/js/contacto.js?v=20261027-1"></script>
+  <script src="/js/site.js?v=5"></script>
+  <script src="/js/contacto.js?v=20261208-1"></script>
 </body>
 </html>

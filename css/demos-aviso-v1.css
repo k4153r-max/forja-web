@@ -1,0 +1,18 @@
+/* Aviso de demo en pausa. Archivo nuevo para no pelear con la caché de demos.css. */
+.reserva-pausa {
+  margin: 8px 0 28px;
+  padding: 18px 16px 20px;
+  border: 1px solid var(--d-line, #eadfe3);
+  background: var(--d-card, #fff);
+}
+.reserva-pausa h2 {
+  font-family: var(--d-display, "Syne", sans-serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.reserva-pausa p {
+  color: var(--d-muted, #7a6a6e);
+  margin-bottom: 10px;
+}
+.reserva-pausa .d-btn { margin-top: 4px; }

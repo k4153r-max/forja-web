@@ -64,13 +64,9 @@
   }
 
   function injectFooter() {
-    const bottom = document.querySelector(".footer-bottom");
-    if (bottom && !bottom.querySelector("[data-visitas]")) {
-      const s = document.createElement("span");
-      s.setAttribute("data-visitas", "");
-      s.hidden = true;
-      bottom.appendChild(s);
-    }
+    /* El total de visitas no se muestra en el pie público.
+       El panel /visitas/ sigue leyendo la API por su cuenta.
+       Hojear puede mostrar su propio contador si el HTML ya trae [data-visitas]. */
   }
 
   window.etemenVisitas = { ping, paintTotal, paintLibro, fmt };
