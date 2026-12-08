@@ -6,8 +6,8 @@
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/luna/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Sal%C3%B3n",
-      app: "https://demo.etemen.cl/login",
-      reserva: "https://reservas.etemen.cl/reservar",
+      app: null,
+      reserva: null,
       items: [
         { name: "Corte Dama + Brushing", price: 25000 },
         { name: "Manicura Rusa (Ysabel)", price: 18000 },
@@ -21,8 +21,8 @@
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/atelier/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Barber%C3%ADa",
-      app: "https://demo.etemen.cl/login",
-      reserva: "https://reservas.etemen.cl/reservar",
+      app: null,
+      reserva: null,
       items: [
         { name: "Corte Barba + Perfilado", price: 16000 },
         { name: "Lavado + Peinado Pomada", price: 8000 },
@@ -36,7 +36,7 @@
       precio: "$45.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/taller/",
       trial: "/contacto/?producto=Nexo+Taller&rubro=Taller",
-      app: "https://taller.etemen.cl/login",
+      app: null,
       reserva: null,
       items: [
         { name: "Cambio Aceite 10W40 + Filtro", price: 42000 },
@@ -51,7 +51,7 @@
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/ferreteria/",
       trial: "/contacto/?producto=Nexo+Ferreteria&rubro=Ferreter%C3%ADa",
-      app: "https://ferreteria.etemen.cl/login",
+      app: null,
       reserva: null,
       items: [
         { name: "Taladro Percutor 750W", price: 49900 },
@@ -66,7 +66,7 @@
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/almacen/",
       trial: "/contacto/?producto=Nexo+Almacen&rubro=Minimarket",
-      app: "https://almacen.etemen.cl/login",
+      app: null,
       reserva: null,
       items: [
         { name: "Bebida Coca-Cola 1.5L", price: 2200 },
@@ -81,7 +81,7 @@
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/botilleria/",
       trial: "/contacto/?producto=Nexo+Botilleria&rubro=Botiller%C3%ADa",
-      app: "https://botilleria.etemen.cl/login",
+      app: null,
       reserva: null,
       items: [
         { name: "Pack Cerveza Imperial 6x355cc", price: 7990 },
@@ -154,11 +154,15 @@
     precio.textContent = data.precio;
     trial.href = data.trial;
     demo.href = data.demo;
-    if (data.app) {
-      app.href = data.app;
-      app.hidden = false;
-    } else {
-      app.hidden = true;
+    if (app) {
+      if (data.app) {
+        app.href = data.app;
+        app.hidden = false;
+        app.style.display = "";
+      } else {
+        app.hidden = true;
+        app.style.display = "none";
+      }
     }
 
     currentItems = [...data.items];

@@ -1,9 +1,25 @@
+/* WhatsApp comercial de ETEMEN.
+   Solo dígitos, con código de país. Ejemplo: "56912345678".
+   Déjalo en "" hasta que Antonio confirme el número: el botón no se muestra. */
+var ETEMEN_WHATSAPP = "";
+
 (() => {
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav-toggle");
   const links = document.querySelector(".nav-links");
   const year = document.getElementById("y");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  document.querySelectorAll("nav.nav-links").forEach((navEl) => {
+    if (navEl.querySelector('a[href="/nexo/salones/"], a[href="/nexo/salones"]')) return;
+    const agenda = navEl.querySelector('a[href="/nexo/"], a[href="/nexo"]');
+    if (!agenda) return;
+    const a = document.createElement("a");
+    a.href = "/nexo/salones/";
+    a.textContent = "Salones";
+    if (location.pathname.indexOf("/nexo/salones") === 0) a.classList.add("active");
+    agenda.insertAdjacentElement("afterend", a);
+  });
 
   if (toggle && links) {
     toggle.addEventListener("click", () => {
@@ -19,6 +35,32 @@
       });
     });
   }
+
+  if (!document.querySelector('link[data-venta]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/css/venta-v1.css";
+    css.setAttribute("data-venta", "");
+    document.head.appendChild(css);
+  }
+
+  (function mountWhatsApp() {
+    const num = String(ETEMEN_WHATSAPP || "").replace(/\D/g, "");
+    if (!/^56\d{8,9}$/.test(num)) return;
+    let btn = document.querySelector("[data-wa-float]");
+    if (!btn) {
+      btn = document.createElement("a");
+      btn.className = "wa-float";
+      btn.setAttribute("data-wa-float", "");
+      document.body.appendChild(btn);
+    }
+    const text = "Hola, quiero saber de ETEMEN Agenda para mi local.";
+    btn.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+    btn.target = "_blank";
+    btn.rel = "noopener";
+    btn.textContent = "WhatsApp";
+    btn.removeAttribute("hidden");
+  })();
 
   if (nav) {
     const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
@@ -129,7 +171,7 @@
 
   if (!document.querySelector('script[src*="/js/visitas.js"]')) {
     const s = document.createElement("script");
-    s.src = "/js/visitas.js?v=2";
+    s.src = "/js/visitas.js?v=3";
     s.defer = true;
     document.body.appendChild(s);
   }

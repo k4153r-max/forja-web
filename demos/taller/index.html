@@ -11,12 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/demos.css">
+  <link rel="stylesheet" href="/css/demos-aviso-v1.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="theme-taller">
   <div class="demo-ribbon">
     <span class="badge">Demo ETEMEN Talleres</span>
-    <span>Taller Ruta Norte · Demo interactiva en vivo</span>
+    <span>Taller Ruta Norte · recorrido de ejemplo</span>
     <span class="sep">·</span>
     <a href="/demos/">Todas las demos</a>
     <span class="sep">·</span>
@@ -31,7 +32,7 @@
         <a href="#equipo">Mecánicos</a>
         <a href="#proceso">Gestión OTs</a>
         <a href="#info">Horario & Ubicación</a>
-        <a class="d-btn d-btn-fill d-btn-sm" href="https://taller.etemen.cl/login" target="_blank" rel="noopener" style="background:#f97316;color:#fff;border:none">Entrar al Panel Taller →</a>
+        <a class="d-btn d-btn-fill d-btn-sm" href="#reserva-pausa" style="background:#f97316;color:#fff;border:none">La demo en vivo está en pausa</a>
       </nav>
       <button class="d-nav-toggle" type="button" aria-label="Menú" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -49,8 +50,8 @@
           Los mecánicos operan el tablero Kanban en <strong>ETEMEN Talleres</strong> y notifican por WhatsApp en 1 click.
         </p>
         <div class="d-hero-actions">
-          <a class="d-btn d-btn-fill" href="https://taller.etemen.cl/login" target="_blank" rel="noopener" style="background:#f97316;color:#fff;border:none">Ver Tablero de OTs (Demo Live) →</a>
-          <a class="d-btn d-btn-line" href="https://taller.etemen.cl/taller/buscar-patente" target="_blank" rel="noopener">Buscar por Patente</a>
+          <a class="d-btn d-btn-fill" href="#reserva-pausa" style="background:#f97316;color:#fff;border:none">Ver el aviso</a>
+          <a class="d-btn d-btn-line" href="#reserva-pausa">Ver el aviso</a>
         </div>
         <div class="d-hero-meta">
           <div><strong>6 Etapas</strong><span>Kanban de recepción a entrega</span></div>
@@ -63,17 +64,17 @@
         <div class="card-head" style="margin-bottom:12px">
           <h3 style="display:flex;align-items:center;gap:8px">
             <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;box-shadow:0 0 8px #ef4444"></span>
-            Video Demo: ETEMEN Talleres (En Vivo)
+            Recorrido de ejemplo
           </h3>
-          <span class="live" style="background:rgba(249,115,22,0.2);color:#f97316">DEMO HD</span>
+          <span class="live" style="background:rgba(249,115,22,0.2);color:#f97316">Ejemplo</span>
         </div>
 
         <!-- MARCO DE VIDEO ANIMADO CON CAPTURA REAL DE PRODUCTO -->
         <div class="video-player-frame">
-          <img src="/assets/demos/taller.jpg" alt="Demostración Real Tablero Kanban Taller Ruta Norte ETEMEN Agenda" class="video-player-img">
+          <img src="/assets/demos/taller.jpg" alt="Ilustración de un tablero de órdenes de trabajo. No es una captura del sistema." class="video-player-img">
           <div class="video-player-overlay">
             <div class="video-player-top">
-              <span class="video-rec-badge"><span class="video-rec-dot"></span> 🔴 REPRODUCIENDO DEMO REAL</span>
+              <span class="video-rec-badge"><span class="video-rec-dot"></span> Recorrido de ejemplo</span>
               <span style="font-size:10px;color:#fff;background:rgba(0,0,0,0.6);padding:2px 6px;border-radius:4px">ETEMEN Talleres v2.4</span>
             </div>
             <div class="video-player-controls">
@@ -85,9 +86,19 @@
             </div>
           </div>
         </div>
-        <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px;background:#f97316;color:#fff;border:none;text-align:center" href="https://taller.etemen.cl/login" target="_blank" rel="noopener">Ingresar al Panel de Taller (PIN: DemoTaller14) →</a>
+        <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px;background:#f97316;color:#fff;border:none;text-align:center" href="#reserva-pausa">La reserva en vivo está en pausa</a>
       </aside>
     </section>
+
+
+    <div class="wrap">
+      <section class="reserva-pausa" id="reserva-pausa">
+        <h2>La reserva en vivo está en pausa</h2>
+        <p>Esta página es un recorrido: servicios, equipo y un día de ejemplo. No abre una app, porque esa demo no está disponible.</p>
+        <p>Si tienes un taller, te mostramos ETEMEN Talleres. Escríbenos y te respondemos en menos de 24 horas hábiles.</p>
+        <a class="d-btn d-btn-fill" href="/contacto/?producto=Nexo+Taller&amp;rubro=Taller">Pedir que te lo mostremos</a>
+      </section>
+    </div>
 
     <div class="wrap mood" aria-hidden="true">
       <div class="mood-tile" style="background:linear-gradient(145deg,#273042,#f97316)"><span>Diagnóstico</span></div>
@@ -233,7 +244,7 @@
         <h2>¿Tienes un Taller Mecánico?</h2>
         <p class="d-sub" style="margin-bottom:24px">Prueba ETEMEN Talleres gratis por 14 días. Controla tu taller en 1 sola pantalla.</p>
         <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-          <a class="d-btn d-btn-fill" href="https://taller.etemen.cl/login" target="_blank" rel="noopener" style="background:#f97316;color:#fff;border:none;padding:12px 24px">Probar Panel de Taller Live (PIN: DemoTaller14) →</a>
+          <a class="d-btn d-btn-fill" href="#reserva-pausa" style="background:#f97316;color:#fff;border:none;padding:12px 24px">Pedir que te lo mostremos</a>
           <a class="d-btn d-btn-line" href="/contacto/?producto=Nexo+Taller">Solicitar Trial Personalizado</a>
         </div>
       </div>

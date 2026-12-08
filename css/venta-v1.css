@@ -1,0 +1,161 @@
+/* Venta — agenda para salones y estética.
+   Archivo nuevo: Cloudflare cachea el CSS por nombre. */
+
+/* Con el enlace Salones, la fila del menú se sale entre el corte móvil (639px) y ~1040px. */
+@media (max-width: 1040px) {
+  .nav-toggle { display: flex; }
+  .nav .wrap { position: static; }
+  .nav-inner { gap: 8px; min-width: 0; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #0B0B0C;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+    padding: 8px 16px 16px;
+    z-index: 50;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+  }
+  .nav-links .nav-cta {
+    margin-top: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 0;
+  }
+}
+
+/* /nexo/ tiene la barra un poco más alta */
+@media (max-width: 1040px) {
+  .page-agenda .nav-links { top: 72px; }
+}
+
+.hero-meta { flex-wrap: wrap; }
+
+.hero-sell {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .hero-sell {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+    gap: 36px;
+  }
+}
+
+.hero-price {
+  margin-top: 16px;
+  max-width: 40rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: #C4894A;
+}
+
+.hero-also {
+  margin-top: 14px;
+  max-width: 40rem;
+  color: rgba(244, 241, 234, 0.62);
+  font-size: 0.98rem;
+}
+.hero-also a { color: #F4F1EA; text-decoration: underline; text-underline-offset: 3px; }
+
+.agenda-sample {
+  border: 1px solid rgba(196, 137, 74, 0.28);
+  background: #141416;
+  min-width: 0;
+}
+.agenda-sample-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.42);
+}
+.agenda-row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+}
+.agenda-row time {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: #C4894A;
+}
+.hero-aside-note {
+  margin-top: 10px;
+  color: rgba(244, 241, 234, 0.62);
+  font-size: 0.92rem;
+}
+
+/* La etiqueta "Más elegido" no tiene un dato que la sostenga. */
+.price-card.featured::before {
+  content: none;
+}
+
+/* /nexo/: el hero cinematográfico dejaba el producto fuera de la primera pantalla. */
+.page-agenda .hero {
+  padding: 72px 0 48px;
+}
+.page-agenda .hero h1 {
+  max-width: 12em;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+.page-agenda .hero-price {
+  margin-inline: auto;
+  margin-bottom: 8px;
+}
+
+/* Botón de WhatsApp. No se muestra si no hay número (atributo hidden). */
+.wa-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  background: #10241e;
+  color: #F4F1EA;
+  border: 1px solid #00C9A7;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.wa-float[hidden] { display: none !important; }
+
+.shot-frame {
+  margin: 18px 0 8px;
+  border: 1px solid rgba(196, 137, 74, 0.28);
+  background: #141416;
+  max-width: 420px;
+}
+.shot-frame img { width: 100%; height: auto; display: block; }
+.shot-frame figcaption {
+  padding: 10px 12px 12px;
+  color: rgba(244, 241, 234, 0.62);
+  font-size: 0.92rem;
+}

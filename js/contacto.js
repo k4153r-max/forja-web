@@ -68,13 +68,19 @@
     if (btn) btn.disabled = true;
 
     const data = new FormData(form);
+    const telefono = String(data.get("telefono") || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
+    let mensaje = String(data.get("mensaje") || "").trim();
+    if (telefono) {
+      const nota = "Teléfono o WhatsApp: " + telefono;
+      mensaje = (mensaje ? mensaje + "\n\n" + nota : nota).slice(0, 4000);
+    }
     const payload = {
       nombre: String(data.get("nombre") || "").trim(),
       correo: String(data.get("correo") || data.get("email") || "").trim(),
       empresa: String(data.get("empresa") || "").trim(),
       rubro: String(data.get("rubro") || "").trim(),
       producto: String(data.get("producto") || "General").trim(),
-      mensaje: String(data.get("mensaje") || "").trim(),
+      mensaje,
       empresa_web: String(data.get("empresa_web") || ""),
       "cf-turnstile-response": String(data.get("cf-turnstile-response") || ""),
     };

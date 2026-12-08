@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/demos.css">
+  <link rel="stylesheet" href="/css/demos-aviso-v1.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="theme-aura">
@@ -31,7 +32,7 @@
         <a href="#equipo">Equipo</a>
         <a href="#opiniones">Opiniones</a>
         <a href="#info">Horario</a>
-        <a class="d-btn d-btn-fill d-btn-sm" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Reservar</a>
+        <a class="d-btn d-btn-fill d-btn-sm" href="#reserva-pausa">Cómo reservar</a>
       </nav>
       <button class="d-nav-toggle" type="button" aria-label="Menú" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -49,7 +50,7 @@
           <strong>ETEMEN Agenda</strong> — faciales, masajes y rituales sin WhatsApp eterno.
         </p>
         <div class="d-hero-actions">
-          <a class="d-btn d-btn-fill" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Reservar sesión</a>
+          <a class="d-btn d-btn-fill" href="#reserva-pausa">Ver el aviso</a>
           <a class="d-btn d-btn-line" href="#servicios">Ver tratamientos</a>
         </div>
         <div class="d-hero-meta">
@@ -61,7 +62,7 @@
       <aside class="d-hero-card" id="agenda">
         <div class="card-head">
           <h3>Disponibilidad</h3>
-          <span class="live">Actualizada</span>
+          <span class="live">Ejemplo</span>
         </div>
         <div class="slot">
           <div><b>Hoy · 12:00</b><div class="who">Sofía · Facial</div></div>
@@ -79,9 +80,19 @@
           <div><b>Mañana · 18:00</b><div class="who">Isidora · Ritual Aura</div></div>
           <span class="tag free">Libre</span>
         </div>
-        <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Elegir hora en ETEMEN Agenda →</a>
+        <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px" href="#reserva-pausa">La reserva en vivo está en pausa</a>
       </aside>
     </section>
+
+
+    <div class="wrap">
+      <section class="reserva-pausa" id="reserva-pausa">
+        <h2>La reserva en vivo está en pausa</h2>
+        <p>Esta página es un recorrido: servicios, equipo y un día de ejemplo. No abre una app, porque esa demo no está disponible.</p>
+        <p>Si tienes un spa o un centro de estética, te mostramos ETEMEN Agenda. Escríbenos y te respondemos en menos de 24 horas hábiles.</p>
+        <a class="d-btn d-btn-fill" href="/contacto/?producto=Nexo+Servicios&amp;rubro=Spa">Pedir que te lo mostremos</a>
+      </section>
+    </div>
 
     <div class="wrap mood" aria-hidden="true">
       <div class="mood-tile"><span>Facial</span></div>
@@ -213,7 +224,7 @@
             <h3>Ubicación (demo)</h3>
             <p class="addr">Los Leones 450<br>Providencia · Santiago</p>
             <p class="note">Dirección ficticia para la demo de spa.</p>
-            <a class="d-btn d-btn-line d-btn-sm" style="margin-top:14px" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Reservar →</a>
+            <a class="d-btn d-btn-line d-btn-sm" style="margin-top:14px" href="#reserva-pausa">Aviso</a>
           </div>
         </div>
 
@@ -235,9 +246,9 @@
         <div class="cta-block" style="margin-top:36px">
           <div>
             <h2>Tu espacio, tu hora</h2>
-            <p>Reserva demo en la app ETEMEN Agenda (datos de prueba).</p>
+            <p>La reserva en vivo está en pausa. Escríbenos y te mostramos ETEMEN Agenda.</p>
           </div>
-          <a class="d-btn d-btn-fill" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Reservar ahora</a>
+          <a class="d-btn d-btn-fill" href="#reserva-pausa">Pedir que te lo mostremos</a>
         </div>
 
         <div class="powered">
@@ -253,7 +264,7 @@
     <span><a href="/demos/">← Otras demos</a> · <a href="/demos/luna/">Luna</a> · <a href="/demos/atelier/">Atelier</a></span>
   </footer>
 
-  <a class="d-sticky-book" href="https://reservas.etemen.cl/reservar" target="_blank" rel="noopener">Reservar sesión</a>
+  <a class="d-sticky-book" href="#reserva-pausa">Ver el aviso</a>
   <script src="/js/demos.js"></script>
 </body>
 </html>
