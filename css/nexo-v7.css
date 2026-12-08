@@ -69,3 +69,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .logo .logo-wordmark .tagline {
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper, #C4894A);
 }
+
+/* Menú de celular (hamburguesa) — mismo patrón que main-v9.css + js/site.js */
+.nav-toggle { display: none; width: 44px; height: 44px; flex-direction: column; justify-content: center; gap: 6px; padding: 10px; background: transparent; border: 0; cursor: pointer; flex-shrink: 0; }
+.nav-toggle span { display: block; height: 1px; background: var(--fg); }
+@media (max-width: 720px) {
+  .nav .wrap { position: static; }
+  .nav-inner { gap: 8px; }
+  .nav-toggle { display: flex; margin-left: auto; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0; background: #0B0B0C; border-bottom: 1px solid var(--border); padding: 8px 16px 16px; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .nav-links .nav-cta { margin-top: 12px; padding: 14px 16px; text-align: center; border-bottom: 0; }
+}
