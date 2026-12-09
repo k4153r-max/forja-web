@@ -8830,9 +8830,3 @@ INDICE
   Errores obvios de imprenta han sido corregidos.
   Letras itálicas son denotadas con _líneas_.
   Letras oscuras son denotadas con =signos de igual=.
-
-
-
-
-
-End of the Project Gutenberg EBook of Juvenilla; Prosa ligera, by Miguel Cané

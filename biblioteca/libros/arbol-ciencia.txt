@@ -9377,10 +9377,3 @@ Las letras itálicas se denotan con el caracter de _subrayado_.
 
 Las versalitas (letras mayúsculas de tamaño igual a las minúsculas) han
 sido sustituidas por letras mayúsculas de tamaño normal.
-
-
-
-
-
-
-End of the Project Gutenberg EBook of El arbol de la ciencia, by Pío Baroja

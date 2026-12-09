@@ -43,7 +43,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/hojear-v6.css">
+  <link rel="stylesheet" href="/css/hojear-v5.css">
+  <link rel="stylesheet" href="/css/hojear-v6.css?v=20261209">
   <link rel="icon" href="/assets/logos/hojear-mark-v3.svg" type="image/svg+xml">
 </head>
 <body>
@@ -99,9 +100,9 @@
           <span class="cover-title">Lazarillo de Tormes</span>
           <span class="cover-author">Anónimo</span>
         </a>
-        <a class="cover-card bcs-cover--green" href="/biblioteca/?vista=leer&libro=platero">
-          <span class="cover-title">Platero y yo</span>
-          <span class="cover-author">Juan Ramón Jiménez</span>
+        <a class="cover-card bcs-cover--navy" href="/biblioteca/?vista=leer&libro=niebla">
+          <span class="cover-title">Niebla</span>
+          <span class="cover-author">Miguel de Unamuno</span>
         </a>
       </div>
       <div class="center-cta">
@@ -245,7 +246,7 @@
             <h3>Cómic</h3>
             <p>Páginas ilustradas. El lector muestra la lámina; el texto OCR queda a un toque.</p>
           </a>
-          <a class="path-card" href="/biblioteca/?vista=catalogo&amp;filtro=en">
+          <a class="path-card" href="/biblioteca/?vista=catalogo&amp;filtro=otros-idiomas">
             <h3>Otros idiomas</h3>
             <p>Español primero. También inglés, francés, alemán, italiano, portugués y latín.</p>
           </a>
@@ -253,17 +254,6 @@
       </div>
     </section>
 
-    <section class="pricing">
-      <div class="wrap">
-        <div class="plus-card">
-          <span class="eyebrow">Para quien publica</span>
-          <h3>Hojear Plus</h3>
-          <div class="price">$3.990 / mes · IVA incluido</div>
-          <p>¿Editorial, revista o academia? Un visor con tu dominio y tu marca, sin anuncios. No es una suscripción de lectura para el público general.</p>
-          <a class="btn btn-outline" href="/contacto/?producto=Hojear+Plus">Consultar</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="foot wrap">
@@ -287,16 +277,21 @@
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       }
+      var hidden = {
+        'platero': 1, 'antonio-azorin': 1, 'valores-literarios': 1,
+        'juana-lucero': 1, 'frankenstein': 1, 'dracula': 1,
+        'meditaciones': 1, 'arte-guerra': 1
+      };
       var names = {
         'sub-terra': 'Sub terra',
+        'sub-sole': 'Sub sole',
         'quijote': 'Don Quijote',
         'martin-rivas': 'Martín Rivas',
         'cuentos-amor': 'Cuentos de amor…',
         'lazarillo': 'Lazarillo',
-        'platero': 'Platero y yo',
         'niebla': 'Niebla',
-        'frankenstein': 'Frankenstein',
-        'dracula': 'Drácula'
+        'altazor': 'Altazor',
+        'los-heraldos-negros': 'Los heraldos negros'
       };
       var grid = document.getElementById('seguir-grid');
       var box = document.getElementById('seguir');
@@ -307,6 +302,7 @@
           var k = localStorage.key(i);
           if (!k || k.indexOf('hojear-read-v1:') !== 0) continue;
           var id = k.slice(15);
+          if (hidden[id]) continue;
           var data = JSON.parse(localStorage.getItem(k) || 'null');
           if (!data) continue;
           var page = Number(data.page) || 0;
