@@ -133,19 +133,23 @@ const GUIDE_NOTES = {
 };
 const PLACES = ['Chile', 'Latinoamérica', 'Universal'];
 const LANG_LABEL = { es: 'Español', en: 'English', fr: 'Français', de: 'Deutsch', it: 'Italiano', pt: 'Português', la: 'Latín' };
+const allBooks = () => (typeof books !== 'undefined' ? books : []);
+const catalogList = () => allBooks().filter(b => !b.hidden);
+const isVisibleBook = id => catalogList().some(x => x.id === id);
+const visibleGuides = () => guides.filter(g => isVisibleBook(g[0]));
 const bookLang = b => b.lang || 'es';
 const langsInCatalog = () => {
-  const seen = new Set((typeof books !== 'undefined' ? books : []).map(bookLang));
+  const seen = new Set(catalogList().map(bookLang));
   return Object.keys(LANG_LABEL).filter(k => seen.has(k));
 };
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const bookHay = b => fold([b.title, b.author, b.genre, b.type, b.place, LANG_LABEL[bookLang(b)], b.desc, b.year].join(' '));
 const bookGenre = b => b.genre || b.type || 'Otros';
 const genresInCatalog = () => {
-  const seen = new Set((typeof books !== 'undefined' ? books : []).map(bookGenre));
+  const seen = new Set(catalogList().map(bookGenre));
   return [...GENRE_ORDER.filter(g => seen.has(g)), ...[...seen].filter(g => !GENRE_ORDER.includes(g)).sort()];
 };
-const countWhere = pred => (typeof books !== 'undefined' ? books : []).filter(pred).length;
+const countWhere = pred => catalogList().filter(pred).length;
 
 /** Afiliados Buscalibre (Chile). Tras aprobación, pega el ID en localStorage:
  *  localStorage.setItem('hojear-bc-aff', 'TU_ID')
@@ -153,7 +157,6 @@ const countWhere = pred => (typeof books !== 'undefined' ? books : []).filter(pr
 const HOJEAR_BC_AFFILIATE_ID = (typeof localStorage !== 'undefined' && localStorage.getItem('hojear-bc-aff')) || '';
 const BC_SEARCH = 'https://www.buscalibre.cl/libros/search';
 
-const catalogList = () => (typeof books !== 'undefined' ? books : []);
 const readableCount = () => catalogList().filter(b => b.hasText).length;
 const chileCount = () => catalogList().filter(b => b.hasText && b.place === 'Chile').length;
 const oerCount = () => catalogList().filter(b => b.license && String(b.license).indexOf('CC') === 0).length;
@@ -168,7 +171,25 @@ let selected = q.get('libro') || 'quijote';
 
 const link = (vista, extra = '') => `?vista=${vista}${extra}`;
 const audioPack = id => (typeof hojearAudio !== 'undefined' && hojearAudio[id]) || null;
-const hasAudio = b => !!(audioPack(b && b.id) && audioPack(b.id).tracks && audioPack(b.id).tracks.length);
+const hasAudio = b => {
+  if (!b || !b.id) return false;
+  if (typeof HOJEAR_AUDIO_IDS !== 'undefined') return HOJEAR_AUDIO_IDS.has(b.id);
+  return !!(audioPack(b.id) && audioPack(b.id).tracks && audioPack(b.id).tracks.length);
+};
+let _audioLoadPromise = null;
+function ensureAudioLoaded() {
+  if (typeof hojearAudio !== 'undefined') return Promise.resolve(hojearAudio);
+  if (_audioLoadPromise) return _audioLoadPromise;
+  _audioLoadPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'audio.js?v=20260828-swiss';
+    s.async = true;
+    s.onload = () => resolve(typeof hojearAudio !== 'undefined' ? hojearAudio : {});
+    s.onerror = () => reject(new Error('No se pudo cargar audio.js'));
+    document.head.appendChild(s);
+  });
+  return _audioLoadPromise;
+}
 const escapeHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const esc = escapeHtml;
 const fmtTime = sec => {
@@ -280,10 +301,11 @@ function bookCard(b) {
 }
 
 function home() {
-  const featured = books.filter(b => b.hasText && b.genre !== 'Revista' && b.genre !== 'Cómic').slice(0, 8);
-  const revistas = books.filter(b => b.genre === 'Revista').slice(0, 6);
-  const comics = books.filter(b => b.genre === 'Cómic').slice(0, 4);
-  const withAudio = books.filter(hasAudio).slice(0, 6);
+  const visible = catalogList();
+  const featured = visible.filter(b => b.hasText && b.genre !== 'Revista' && b.genre !== 'Cómic').slice(0, 8);
+  const revistas = visible.filter(b => b.genre === 'Revista').slice(0, 6);
+  const comics = visible.filter(b => b.genre === 'Cómic').slice(0, 4);
+  const withAudio = visible.filter(hasAudio).slice(0, 6);
   const n = fmtN(readableCount());
   return `<main class="swiss-main">
   <div class="swiss-ticker">
@@ -386,6 +408,9 @@ function chip(mode, filter, title, extraClass = '') {
 
 function catalogue() {
   const n = fmtN(readableCount());
+  const langs = langsInCatalog();
+  const genres = genresInCatalog();
+  const otherLangCount = countWhere(b => bookLang(b) !== 'es');
   return `<main class="page swiss-cat-page"><div class="wrap">
     <div class="crumb swiss-crumb"><a href="${link('inicio')}">Inicio</a> / Catálogo</div>
     <div class="swiss-cat-header">
@@ -402,17 +427,40 @@ function catalogue() {
     <div class="swiss-filter-pills" id="filters-quick">
       ${chip('reset', 'todos', 'Todos', 'active')}
       ${chip('lang', 'es', 'Español')}
-      ${chip('lang', 'en', 'English')}
+      ${otherLangCount ? chip('lang', 'otros', 'Otros idiomas') : ''}
       ${chip('place', 'Chile', 'Chile')}
+      ${chip('place', 'Latinoamérica', 'Latinoamérica')}
       ${chip('genre', 'Novela', 'Novela')}
       ${chip('genre', 'Cuentos', 'Cuentos')}
       ${chip('genre', 'Poesía', 'Poesía')}
       ${chip('genre', 'Teatro', 'Teatro')}
-      ${chip('genre', 'Aventura', 'Aventura')}
+      ${chip('genre', 'Ensayo', 'Ensayo')}
       ${chip('genre', 'Cómic', 'Cómic')}
       ${chip('genre', 'Revista', 'Revistas')}
       ${chip('audio', 'audio', 'Con audio')}
       ${chip('license', 'oer', 'Guías CC BY')}
+    </div>
+
+    <div class="cat-filter-controls" aria-label="Filtros completos">
+      <label class="cat-select-wrap">Idioma
+        <select id="cat-lang" class="cat-select">
+          <option value="todos">Todos los idiomas</option>
+          ${otherLangCount ? `<option value="otros">Otros idiomas (${otherLangCount})</option>` : ''}
+          ${langs.map(k => `<option value="${k}">${esc(LANG_LABEL[k] || k)} (${countWhere(b => bookLang(b) === k)})</option>`).join('')}
+        </select>
+      </label>
+      <label class="cat-select-wrap">Género
+        <select id="cat-genre" class="cat-select">
+          <option value="Todos">Todos los géneros</option>
+          ${genres.map(g => `<option value="${esc(g)}">${esc(g)} (${countWhere(b => bookGenre(b) === g)})</option>`).join('')}
+        </select>
+      </label>
+      <label class="cat-select-wrap">Origen
+        <select id="cat-place" class="cat-select">
+          <option value="todos">Todos los orígenes</option>
+          ${PLACES.map(p => `<option value="${esc(p)}">${esc(p)} (${countWhere(b => b.place === p)})</option>`).join('')}
+        </select>
+      </label>
     </div>
 
     <div class="swiss-cat-meta-bar">
@@ -421,6 +469,21 @@ function catalogue() {
     </div>
 
     <div id="catalogue-books" class="catalogue-container"></div>
+  </div></main>`;
+}
+
+function unavailableBookPage(b) {
+  return `<main class="page"><div class="wrap">
+    <div class="crumb swiss-crumb"><a href="${link('inicio')}">Inicio</a> / <a href="${link('catalogo')}">Catálogo</a></div>
+    <div class="pend">
+      <div class="pend-mark">!</div>
+      <span class="eyebrow">No disponible</span>
+      <h1 class="pend-h1">«${esc(b.title)}» no está disponible en el catálogo público.</h1>
+      <p class="lead">Esta obra fue retirada temporalmente mientras revisamos su edición íntegra o su situación de dominio público en Chile.</p>
+      <div class="actions pend-actions">
+        <a class="button" href="${link('catalogo')}">Explorar el catálogo</a>
+      </div>
+    </div>
   </div></main>`;
 }
 
@@ -440,7 +503,7 @@ function bookPage(b) {
           <span class="bcs-id">${esc(LANG_LABEL[bookLang(b)] || '')}</span>
           <span class="bcs-tag">${esc(b.genre || 'Libro')}</span>
         </div>
-        <h1 class="sbs-title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);margin:8px 0 12px;color:#fff">${esc(b.title)}</h1>
+        <h1 class="sbs-title" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);margin:8px 0 12px;color:var(--ink)">${esc(b.title)}</h1>
         <div class="sbs-author" style="font-size:1.1rem;color:var(--ink2);margin-bottom:6px">${esc(b.author)}</div>
         <div class="sbs-meta" style="font-family:var(--mono);font-size:.78rem;color:var(--ink3);margin-bottom:20px">${b.year ? b.year : ''}${b.place ? ' · ' + esc(b.place) : ''} · ${esc(license)}</div>
         <p class="sbs-desc" style="font-size:1.05rem;line-height:1.7;color:var(--ink2);max-width:680px">${esc(b.desc || '')}</p>
@@ -550,9 +613,11 @@ function internalReader(b) {
         <div class="rab-row">
           <div class="rab-info" id="rab-info"><strong>Audio</strong></div>
           <div class="rab-controls">
+            <button type="button" class="rab-btn" id="rab-prev" title="Capítulo anterior" aria-label="Capítulo anterior">«</button>
             <button type="button" class="rab-btn" id="rab-back15" title="Rebobinar 15s">−15s</button>
             <button type="button" class="rab-btn play-btn" id="rab-play" title="Reproducir / Pausa">▶</button>
             <button type="button" class="rab-btn" id="rab-fwd15" title="Avanzar 15s">+15s</button>
+            <button type="button" class="rab-btn" id="rab-next" title="Capítulo siguiente" aria-label="Capítulo siguiente">»</button>
             <button type="button" class="rab-btn" id="rab-vintage" title="Efecto Radio Época / Gramófono 1920">📻 Radio</button>
             <button type="button" class="rab-btn" id="rab-speed" title="Velocidad">1x</button>
             <button type="button" class="rab-btn" id="rab-close" title="Ocultar audio">✕</button>
@@ -584,7 +649,7 @@ function guideList() {
     <span class="eyebrow">Guías</span>
     <h1 style="font-size:clamp(2.8rem,5.5vw,4.8rem);max-width:800px">Para entender el libro.</h1>
     <p class="lead">Qué pasa, quién habla y qué preguntarte.</p>
-    <div class="guide-list">${guides.map((g, i) =>
+    <div class="guide-list">${visibleGuides().map((g, i) =>
       `<article class="guide-card"><b>${String(i + 1).padStart(2, '0')}</b><div><h3>${g[1]}</h3><p>${g[2]}</p></div>
       <a class="simple-btn" href="${link('guia', '&libro=' + g[0])}">Abrir guía →</a></article>`
     ).join('')}</div>
@@ -634,7 +699,7 @@ function plans() {
         <a class="button alt" href="${link('catalogo')}">Ver los libros</a>
       </article>
       <aside class="card"><h3>Hojear Plus</h3>
-        <p><strong style="font:500 1.2rem var(--serif);color:var(--gold)">Por confirmar · cotización por publicación</strong></p>
+        <p><strong style="font:500 1.2rem var(--serif);color:var(--gold)">Consultar · según publicación</strong></p>
         <p>Visor para editoriales, revistas y academias: tu dominio, tu marca, sin anuncios.</p>
         <a class="button" href="/contacto/?producto=Hojear+Plus">Consultar</a>
       </aside>
@@ -700,7 +765,7 @@ function routes() {
       </article>
       <aside class="card"><h3>Estudio e investigación</h3>
         <p>Filosofía de Balmes, geografía histórica, informe Hiroshima y biografías.</p>
-        <a class="button" href="${link('catalogo')}">Filtrar educativos →</a>
+        <a class="button" href="${link('catalogo', '&filtro=Educativo')}">Filtrar educativos →</a>
       </aside>
     </section>
   </div></main>`;
@@ -740,6 +805,8 @@ function leerLoader(b) {
   let pages = [];
   let textPages = [];
   let rawParas = [];
+  let totalWords = 0;
+  let estMin = 1;
   let idx = 0; // índice de página o pliego
   let fr = 100;
   let lh = 178;
@@ -747,6 +814,8 @@ function leerLoader(b) {
   let theme = 'paper';
   let mode = 'page'; // page (Focus Única) | book (Doble hoja) | scroll (Scroll)
   let chromeTimer = null;
+  let saveTimer = null;
+  let scrollRaf = false;
   let flipping = false;
   let touchX = null;
 
@@ -775,8 +844,11 @@ function leerLoader(b) {
       bookOpen.style.setProperty('--read-lh', (lh / 100).toFixed(2));
     }
     if (stage) {
-      stage.className = 'reader-stage theme-' + theme + ' mode-' + mode;
+      const wasZen = stage.classList.contains('is-zen');
+      const wasShow = stage.classList.contains('show-chrome');
+      stage.className = 'reader-stage theme-' + theme + ' mode-' + mode + (wasZen ? ' is-zen' : '') + (wasShow ? ' show-chrome' : '');
     }
+    document.body.dataset.readerTheme = theme;
     art.classList.remove('mode-scroll', 'mode-book', 'mode-page');
     art.classList.add('mode-' + mode);
     document.querySelectorAll('.theme-choice-btn').forEach(p => {
@@ -790,6 +862,10 @@ function leerLoader(b) {
     try {
       localStorage.setItem(storageKey, JSON.stringify({ page: idx, fr, lh, measure, theme, mode, scrollY: window.scrollY }));
     } catch (_) {}
+  }
+  function saveDebounced() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 400);
   }
   function loadSaved() {
     try {
@@ -812,12 +888,22 @@ function leerLoader(b) {
   try { highlights = new Set(JSON.parse(localStorage.getItem(hlStore) || '[]')); } catch (_) { highlights = new Set(); }
   const saveHl = () => { try { localStorage.setItem(hlStore, JSON.stringify([...highlights])); } catch (_) {} };
   const hlKey = t => fold(String(t || '')).replace(/\s+/g, ' ').slice(0, 96);
-  function paraToHtml(t, withDrop) {
-    if (isHead(t)) return '<h3 class="p-h">' + esc(t) + '</h3>';
+  const isPoetry = bookGenre(b) === 'Poesía';
+  function formatInline(raw) {
+    let s = esc(raw);
+    s = s.replace(/(^|[\s(«"'])_([^_\n]{1,160}?)_(?=[\s.,;:!?)"'»]|$)/g, '$1<em>$2</em>');
+    if (isPoetry) s = s.replace(/\n/g, '<br>');
+    return s;
+  }
+  function paraToHtml(t, withDrop, paraIdx) {
+    if (isHead(t)) {
+      const idAttr = typeof paraIdx === 'number' ? ' id="cap-' + paraIdx + '"' : '';
+      return '<h3 class="p-h"' + idAttr + '>' + formatInline(t) + '</h3>';
+    }
     const key = hlKey(t);
     const on = highlights.has(key) ? ' is-hl' : '';
     const drop = withDrop ? ' firstbit' : '';
-    return '<p class="p-body' + drop + on + '" data-hl="' + esc(key) + '">' + esc(t) + '</p>';
+    return '<p class="p-body' + drop + on + '" data-hl="' + esc(key) + '">' + formatInline(t) + '</p>';
   }
   if (stage && !stage.dataset.hlBound) {
     stage.dataset.hlBound = '1';
@@ -941,19 +1027,21 @@ function leerLoader(b) {
       h += '<details class="reader-image-text reader-image-text-scroll"><summary>Leer historia y diálogos · transcripción OCR</summary><div>' + textPages.flat().map((q, i) => paraToHtml(q.trim(), i === 0)).join('') + '</div></details>';
     }
     let firstP = true;
+    let paraCounter = 0;
     pages.forEach((seg, pi) => {
       if (pi > 0) h += '<hr class="page-break" data-page="' + pi + '">';
       if (seg && seg[0] && seg[0].image) {
-        h += '<figure class="reader-image-page"><img src="' + esc(seg[0].image) + '" alt="' + esc(b.title + ', página ' + (pi + 1)) + '" loading="lazy"><figcaption>' + esc(b.title) + ' · página ' + (pi + 1) + '</figcaption></figure>';
+        h += '<figure class="reader-image-page" id="img-page-' + pi + '"><img src="' + esc(seg[0].image) + '" alt="' + esc(b.title + ', página ' + (pi + 1)) + '" loading="lazy"><figcaption>' + esc(b.title) + ' · página ' + (pi + 1) + '</figcaption></figure>';
         return;
       }
       for (const q of seg) {
         const t = q.trim();
+        const curIdx = paraCounter++;
         if (!isHead(t) && firstP) {
-          h += paraToHtml(t, true);
+          h += paraToHtml(t, true, curIdx);
           firstP = false;
         } else {
-          h += paraToHtml(t, false);
+          h += paraToHtml(t, false, curIdx);
           if (!isHead(t)) firstP = false;
         }
       }
@@ -968,8 +1056,6 @@ function leerLoader(b) {
     const sideNext = document.getElementById('reader-side-next');
     prevBtn.style.visibility = 'visible';
     nextBtn.style.visibility = 'visible';
-    const totalWords = rawParas.reduce((acc, p) => acc + (p.trim().split(/\s+/).length || 0), 0);
-    const estMin = Math.max(1, Math.ceil(totalWords / 200));
 
     if (mode === 'page' || mode === 'book') {
       const isTwoCol = (mode === 'book' && !isMobileBook());
@@ -1000,24 +1086,59 @@ function leerLoader(b) {
       if (sideNext) sideNext.style.display = 'none';
     }
   }
+  function closeSettings() {
+    if (settings) {
+      settings.setAttribute('hidden', '');
+      settings.classList.remove('open');
+    }
+    document.getElementById('fr-settings')?.classList.remove('active');
+  }
   function buildToc() {
+    if (!tocList) return;
+    if (Array.isArray(b.imagePages) && b.imagePages.length) {
+      if (tocPanel) tocPanel.hidden = false;
+      tocList.innerHTML = b.imagePages.map((_, i) =>
+        `<button type="button" class="toc-item" data-img-page="${i}">Lámina ${i + 1}</button>`
+      ).join('');
+      tocList.querySelectorAll('.toc-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parseInt(btn.dataset.imgPage, 10);
+          closeSettings();
+          if (mode === 'scroll') {
+            const target = document.getElementById('img-page-' + p);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            renderContent(p, false);
+          }
+        });
+      });
+      return;
+    }
     const toc = [];
     rawParas.forEach((p, pi) => {
       if (isHead(p.trim())) toc.push({ title: p.trim().slice(0, 80), para: pi });
     });
-    if (!tocList) return;
     if (!toc.length) {
       tocList.innerHTML = '';
       if (tocPanel) tocPanel.hidden = true;
       return;
     }
     if (tocPanel) tocPanel.hidden = false;
-    tocList.innerHTML = toc.map((t, i) =>
+    tocList.innerHTML = toc.map(t =>
       `<button type="button" class="toc-item" data-para="${t.para}">${esc(t.title)}</button>`
     ).join('');
     tocList.querySelectorAll('.toc-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const para = parseInt(btn.dataset.para, 10);
+        closeSettings();
+        if (mode === 'scroll') {
+          const target = document.getElementById('cap-' + para);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            saveDebounced();
+          }
+          return;
+        }
         let acc = 0;
         let pageFor = 0;
         for (let p = 0; p < pages.length; p++) {
@@ -1026,11 +1147,6 @@ function leerLoader(b) {
           pageFor = p;
         }
         renderContent(pageFor, false);
-        if (settings) {
-          settings.setAttribute('hidden', '');
-          settings.classList.remove('open');
-        }
-        document.getElementById('fr-settings')?.classList.remove('active');
       });
     });
   }
@@ -1066,6 +1182,8 @@ function leerLoader(b) {
       const blocks = t.replace(/\r\n/g, '\n').split(/\n{2,}/).map(x => x.trim()).filter(x => x.length);
       rawParas = [];
       for (const b0 of blocks) rawParas.push(...splitLong(b0));
+      totalWords = rawParas.reduce((acc, p) => acc + (p ? p.split(/\s+/).length : 0), 0);
+      estMin = Math.max(1, Math.ceil(totalWords / 200));
       pages = [];
       let cur = [];
       let sum = 0;
@@ -1107,12 +1225,13 @@ function leerLoader(b) {
       if (leafR) leafR.innerHTML = '<p class="reader-loading">No se pudo cargar el texto.</p>';
     });
 
-  // Mini reproductor flotante dentro del lector
-  const packAudio = audioPack(b.id);
+  // Mini reproductor flotante dentro del lector (carga audio.js bajo demanda)
   const audioToggle = document.getElementById('fr-audio-toggle');
   const audioBar = document.getElementById('reader-audio-bar');
   const frAudio = document.getElementById('fr-audio-el');
   const rabPlay = document.getElementById('rab-play');
+  const rabPrev = document.getElementById('rab-prev');
+  const rabNext = document.getElementById('rab-next');
   const rabBack15 = document.getElementById('rab-back15');
   const rabFwd15 = document.getElementById('rab-fwd15');
   const rabSpeed = document.getElementById('rab-speed');
@@ -1198,10 +1317,13 @@ function leerLoader(b) {
 
   rabVintage?.addEventListener('click', toggleVintageAudio);
 
-  if (packAudio && frAudio && audioBar) {
+  if (hasAudio(b) && frAudio && audioBar) {
     const audioKey = 'hojear-audio-v1:' + b.id;
+    let packAudio = null;
+    let audioReady = false;
     let trackIdx = 0;
     let seeking = false;
+    let audioTick = 0;
     const speeds = [1, 1.25, 1.5, 2, 0.75];
     let speedIdx = 0;
 
@@ -1210,32 +1332,68 @@ function leerLoader(b) {
     }
 
     function loadTrack(n, autoPlay) {
+      if (!packAudio || !packAudio.tracks.length) return;
       trackIdx = Math.max(0, Math.min(packAudio.tracks.length - 1, n));
       const tr = packAudio.tracks[trackIdx];
       frAudio.src = tr.u.replace('https://www.archive.org/', 'https://archive.org/');
       frAudio.playbackRate = speeds[speedIdx];
       if (rabInfo) rabInfo.innerHTML = `<strong>Cap. ${trackIdx + 1}/${packAudio.tracks.length}</strong> ${esc(tr.t)}`;
       if (rabDur) rabDur.textContent = fmtTime(tr.s);
+      if (rabPrev) rabPrev.disabled = trackIdx <= 0;
+      if (rabNext) rabNext.disabled = trackIdx + 1 >= packAudio.tracks.length;
       if (autoPlay) frAudio.play().catch(() => {});
       saveAudioState();
     }
 
-    try {
-      const savedA = JSON.parse(localStorage.getItem(audioKey) || 'null');
-      if (savedA && typeof savedA.i === 'number') trackIdx = savedA.i;
-      loadTrack(trackIdx, false);
-      if (savedA && typeof savedA.t === 'number' && savedA.t > 2) {
-        const jump = () => { frAudio.currentTime = savedA.t; frAudio.removeEventListener('loadedmetadata', jump); };
-        frAudio.addEventListener('loadedmetadata', jump);
+    function initAudioPack(autoPlay) {
+      if (audioReady) {
+        if (autoPlay && frAudio.paused) frAudio.play().catch(() => {});
+        return Promise.resolve();
       }
-    } catch (_) { loadTrack(0, false); }
+      if (rabInfo) rabInfo.innerHTML = '<strong>Audio</strong> Cargando capítulos…';
+      return ensureAudioLoaded().then(() => {
+        packAudio = audioPack(b.id);
+        if (!packAudio || !packAudio.tracks || !packAudio.tracks.length) {
+          if (rabInfo) rabInfo.innerHTML = '<strong>Audio</strong> No disponible';
+          return;
+        }
+        audioReady = true;
+        try {
+          const savedA = JSON.parse(localStorage.getItem(audioKey) || 'null');
+          if (savedA && typeof savedA.i === 'number') trackIdx = savedA.i;
+          loadTrack(trackIdx, false);
+          if (savedA && typeof savedA.t === 'number' && savedA.t > 2) {
+            const jump = () => { frAudio.currentTime = savedA.t; frAudio.removeEventListener('loadedmetadata', jump); };
+            frAudio.addEventListener('loadedmetadata', jump);
+          }
+        } catch (_) { loadTrack(0, false); }
+        if (navigator.mediaSession) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: b.title,
+              artist: b.author,
+              album: 'Hojear'
+            });
+            navigator.mediaSession.setActionHandler('play', () => frAudio.play().catch(() => {}));
+            navigator.mediaSession.setActionHandler('pause', () => frAudio.pause());
+            navigator.mediaSession.setActionHandler('previoustrack', () => loadTrack(trackIdx - 1, true));
+            navigator.mediaSession.setActionHandler('nexttrack', () => loadTrack(trackIdx + 1, true));
+            navigator.mediaSession.setActionHandler('seekbackward', () => { frAudio.currentTime = Math.max(0, frAudio.currentTime - 15); saveAudioState(); });
+            navigator.mediaSession.setActionHandler('seekforward', () => { frAudio.currentTime = Math.min(frAudio.duration || 0, frAudio.currentTime + 15); saveAudioState(); });
+          } catch (_) {}
+        }
+        if (autoPlay) frAudio.play().catch(() => {});
+      }).catch(() => {
+        if (rabInfo) rabInfo.innerHTML = '<strong>Audio</strong> Error al cargar pistas';
+      });
+    }
 
     audioToggle?.addEventListener('click', () => {
       const isHidden = audioBar.hasAttribute('hidden');
       if (isHidden) {
         audioBar.removeAttribute('hidden');
         audioToggle.classList.add('active');
-        if (frAudio.paused) frAudio.play().catch(() => {});
+        initAudioPack(true);
       } else {
         audioBar.setAttribute('hidden', '');
         audioToggle.classList.remove('active');
@@ -1249,8 +1407,19 @@ function leerLoader(b) {
     });
 
     rabPlay?.addEventListener('click', () => {
+      if (!audioReady) { initAudioPack(true); return; }
       if (frAudio.paused) frAudio.play().catch(() => {});
       else frAudio.pause();
+    });
+
+    rabPrev?.addEventListener('click', () => {
+      if (!audioReady) return;
+      if (frAudio.currentTime > 3) { frAudio.currentTime = 0; saveAudioState(); }
+      else loadTrack(trackIdx - 1, true);
+    });
+    rabNext?.addEventListener('click', () => {
+      if (!audioReady) return;
+      loadTrack(trackIdx + 1, true);
     });
 
     frAudio.addEventListener('play', () => {
@@ -1265,15 +1434,20 @@ function leerLoader(b) {
     });
 
     frAudio.addEventListener('timeupdate', () => {
-      if (seeking) return;
-      const d = frAudio.duration || packAudio.tracks[trackIdx].s || 0;
-      if (rabSeek && d) rabSeek.value = String(Math.round((frAudio.currentTime / d) * 1000));
-      if (rabCur) rabCur.textContent = fmtTime(frAudio.currentTime);
-      if (rabDur && d) rabDur.textContent = fmtTime(d);
+      if (!packAudio) return;
+      if (!seeking) {
+        const d = frAudio.duration || packAudio.tracks[trackIdx].s || 0;
+        if (rabSeek && d) rabSeek.value = String(Math.round((frAudio.currentTime / d) * 1000));
+        if (rabCur) rabCur.textContent = fmtTime(frAudio.currentTime);
+        if (rabDur && d) rabDur.textContent = fmtTime(d);
+      }
+      audioTick += 1;
+      if (audioTick % 8 === 0) saveAudioState();
     });
 
     rabSeek?.addEventListener('input', () => { seeking = true; });
     rabSeek?.addEventListener('change', () => {
+      if (!packAudio) { seeking = false; return; }
       const d = frAudio.duration || packAudio.tracks[trackIdx].s || 0;
       if (d) frAudio.currentTime = (parseInt(rabSeek.value, 10) / 1000) * d;
       seeking = false;
@@ -1297,7 +1471,7 @@ function leerLoader(b) {
     });
 
     frAudio.addEventListener('ended', () => {
-      if (trackIdx + 1 < packAudio.tracks.length) loadTrack(trackIdx + 1, true);
+      if (packAudio && trackIdx + 1 < packAudio.tracks.length) loadTrack(trackIdx + 1, true);
       else saveAudioState();
     });
   }
@@ -1371,10 +1545,16 @@ function leerLoader(b) {
       fr = Math.max(80, fr - 10); applyChrome(); save();
     }
     if (e.key === 'Escape') {
-      if (stage.classList.contains('is-zen')) {
+      if (settings && !settings.hasAttribute('hidden')) {
+        closeSettings();
+        e.preventDefault();
+      } else if (audioBar && !audioBar.hasAttribute('hidden')) {
+        audioBar.setAttribute('hidden', '');
+        audioToggle?.classList.remove('active');
+        e.preventDefault();
+      } else if (stage.classList.contains('is-zen')) {
         toggleZenMode();
-      } else {
-        location.href = link('catalogo');
+        e.preventDefault();
       }
     }
   });
@@ -1404,8 +1584,14 @@ function leerLoader(b) {
 
   window.addEventListener('scroll', () => {
     if (view !== 'leer') return;
-    updateProgress();
-    if (mode === 'scroll') save();
+    if (!scrollRaf) {
+      scrollRaf = true;
+      requestAnimationFrame(() => {
+        scrollRaf = false;
+        updateProgress();
+      });
+    }
+    if (mode === 'scroll') saveDebounced();
     if (!topbar || !ctrl) return;
     clearTimeout(chromeTimer);
     topbar.classList.remove('is-hidden');
@@ -1471,6 +1657,9 @@ function bindCatalogue() {
   const box = document.querySelector('#catalogue-books');
   const countEl = document.querySelector('#cat-count');
   const qEl = document.querySelector('#cat-q');
+  const langSel = document.querySelector('#cat-lang');
+  const genreSel = document.querySelector('#cat-genre');
+  const placeSel = document.querySelector('#cat-place');
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const state = { genre: 'Todos', place: 'todos', lang: 'todos', onlyText: false, onlyOer: false, onlyAudio: false, q: (params.get('q') || '').trim() };
@@ -1479,7 +1668,8 @@ function bindCatalogue() {
     if (state.q && !bookHay(b).includes(fold(state.q))) return false;
     if (state.genre !== 'Todos' && bookGenre(b) !== state.genre) return false;
     if (state.place !== 'todos' && b.place !== state.place) return false;
-    if (state.lang !== 'todos' && bookLang(b) !== state.lang) return false;
+    if (state.lang === 'otros') { if (bookLang(b) === 'es') return false; }
+    else if (state.lang !== 'todos' && bookLang(b) !== state.lang) return false;
     if (state.onlyText && !b.hasText) return false;
     if (state.onlyOer && !(b.license && String(b.license).indexOf('CC') === 0)) return false;
     if (state.onlyAudio && !hasAudio(b)) return false;
@@ -1501,9 +1691,12 @@ function bindCatalogue() {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (langSel) langSel.value = state.lang;
+    if (genreSel) genreSel.value = state.genre;
+    if (placeSel) placeSel.value = state.place;
   };
   const apply = () => {
-    const list = books.filter(match).sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'es', { sensitivity: 'base' }));
+    const list = catalogList().filter(match).sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'es', { sensitivity: 'base' }));
     if (!list.length) {
       box.innerHTML = '<p class="catalogue-note">No hay libros con eso. Prueba otra búsqueda o pulsa Todos.</p>';
     } else {
@@ -1551,6 +1744,10 @@ function bindCatalogue() {
       apply();
     });
   });
+  langSel?.addEventListener('change', () => { state.lang = langSel.value; apply(); });
+  genreSel?.addEventListener('change', () => { state.genre = genreSel.value; apply(); });
+  placeSel?.addEventListener('change', () => { state.place = placeSel.value; apply(); });
+
   let t = 0;
   if (qEl) {
     qEl.value = state.q;
@@ -1558,11 +1755,20 @@ function bindCatalogue() {
       clearTimeout(t);
       t = setTimeout(() => { state.q = qEl.value.trim(); apply(); }, 80);
     });
+    qEl.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && qEl.value) {
+        qEl.value = '';
+        state.q = '';
+        apply();
+        e.preventDefault();
+      }
+    });
   }
 
   const filtro = params.get('filtro');
   if (filtro) {
     if (filtro === 'Chile' || filtro === 'Latinoamérica' || filtro === 'Universal') state.place = filtro;
+    else if (filtro === 'otros-idiomas' || filtro === 'otros') state.lang = 'otros';
     else if (LANG_LABEL[filtro]) state.lang = filtro;
     else if (filtro === 'hasText') state.onlyText = true;
     else if (filtro === 'audio') state.onlyAudio = true;
@@ -1575,10 +1781,9 @@ function bindCatalogue() {
 }
 
 function listenPage(b) {
-  const pack = audioPack(b.id);
-  if (!pack) {
+  if (!hasAudio(b)) {
     return `<main class="page"><div class="wrap">
-      <div class="crumb"><a href="${link('catalogo')}">Libros</a> / ${b.title}</div>
+      <div class="crumb"><a href="${link('catalogo')}">Libros</a> / ${esc(b.title)}</div>
       <span class="eyebrow">Audio</span>
       <h1 style="font-size:clamp(2.4rem,5vw,4rem);max-width:760px">Este libro todavía no se puede escuchar aquí.</h1>
       <p class="lead">Puedes leerlo, o elegir otro con audio.</p>
@@ -1588,17 +1793,18 @@ function listenPage(b) {
       </div>
     </div></main>`;
   }
-  const n = pack.tracks.length;
+  const pack = audioPack(b.id);
+  const n = pack ? pack.tracks.length : 0;
   return `<main class="page listen-page"><div class="wrap">
-    <div class="crumb"><a href="${link('inicio')}">Inicio</a> / <a href="${link('catalogo')}">Libros</a> / <a href="${link('libro', '&libro=' + b.id)}">${b.title}</a> / Escuchar</div>
+    <div class="crumb"><a href="${link('inicio')}">Inicio</a> / <a href="${link('catalogo')}">Libros</a> / <a href="${link('libro', '&libro=' + b.id)}">${esc(b.title)}</a> / Escuchar</div>
     <span class="eyebrow">Escuchar</span>
-    <h1 class="listen-h1">${b.title}</h1>
-    <p class="lead">${b.author}${b.year ? ' · ' + b.year : ''}</p>
+    <h1 class="listen-h1">${esc(b.title)}</h1>
+    <p class="lead">${esc(b.author)}${b.year ? ' · ' + esc(String(b.year)) : ''}</p>
     <p class="libro-hits" id="libro-hits" hidden></p>
     <div class="au-box">
       <audio id="au-el" preload="metadata"></audio>
       <button type="button" class="au-play" id="au-play">Escuchar</button>
-      <p class="au-now" id="au-now"></p>
+      <p class="au-now" id="au-now">${pack ? '' : 'Cargando capítulos…'}</p>
       <input id="au-seek" class="au-seek" type="range" min="0" max="1000" value="0" aria-label="Avance">
       <div class="au-times"><span id="au-cur">0:00</span><span id="au-dur">0:00</span></div>
       <div class="au-skip">
@@ -1609,7 +1815,7 @@ function listenPage(b) {
         <button type="button" class="au-speed-btn" id="au-speed" title="Velocidad de reproducción">1x</button>
       </div>
     </div>
-    <p class="au-count">${n} ${n === 1 ? 'capítulo' : 'capítulos'}</p>
+    <p class="au-count" id="au-count">${n ? (n + (n === 1 ? ' capítulo' : ' capítulos')) : 'Cargando capítulos…'}</p>
     <ol class="au-list" id="au-list"></ol>
     <p class="catalogue-note">Se escucha aquí. Lectura libre de voluntarios (LibriVox).</p>
     <div class="actions">
@@ -1620,160 +1826,208 @@ function listenPage(b) {
 }
 
 function bindListen(b) {
-  const pack = audioPack(b.id);
+  if (!hasAudio(b)) return;
   const audio = document.getElementById('au-el');
   const playBtn = document.getElementById('au-play');
   const seek = document.getElementById('au-seek');
   const nowEl = document.getElementById('au-now');
   const curEl = document.getElementById('au-cur');
   const durEl = document.getElementById('au-dur');
+  const countEl = document.getElementById('au-count');
   const list = document.getElementById('au-list');
   const back15 = document.getElementById('au-back15');
   const fwd15 = document.getElementById('au-fwd15');
   const speedBtn = document.getElementById('au-speed');
-  if (!pack || !audio || !playBtn || !list) return;
-  const tracks = pack.tracks;
-  const key = 'hojear-audio-v1:' + b.id;
-  let i = 0;
-  let seeking = false;
-  const speeds = [1, 1.25, 1.5, 2, 0.75];
-  let speedIdx = 0;
-
-  function paintList() {
-    list.innerHTML = tracks.map((tr, n) =>
-      `<li><button type="button" class="au-item${n === i ? ' active' : ''}" data-i="${n}"><span class="au-item-n">${n + 1}</span><span class="au-item-t">${escapeHtml(tr.t)}</span><span class="au-item-d">${fmtTime(tr.s)}</span></button></li>`
-    ).join('');
-    list.querySelectorAll('.au-item').forEach(btn => {
-      btn.addEventListener('click', () => load(parseInt(btn.dataset.i, 10), true));
-    });
-  }
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify({ i, t: audio.currentTime || 0 })); } catch (_) {}
-  }
-  function label() {
-    const tr = tracks[i];
-    if (nowEl) nowEl.textContent = 'Capítulo ' + (i + 1) + ' de ' + tracks.length + ' · ' + tr.t;
-    paintList();
-  }
-  function syncPlay() {
-    playBtn.textContent = audio.paused ? 'Escuchar' : 'Pausa';
-  }
-  function load(n, autoplay) {
-    i = Math.max(0, Math.min(tracks.length - 1, n));
-    const tr = tracks[i];
-    audio.src = tr.u;
-    audio.playbackRate = speeds[speedIdx];
-    audio.load();
-    label();
-    if (durEl) durEl.textContent = fmtTime(tr.s);
-    if (autoplay) {
-      audio.play().catch(() => {});
+  if (!audio || !playBtn || !list) return;
+  ensureAudioLoaded().then(() => {
+    const pack = audioPack(b.id);
+    if (!pack || !pack.tracks || !pack.tracks.length) {
+      if (nowEl) nowEl.textContent = 'No se encontraron capítulos de audio.';
+      return;
     }
-    save();
-    const activeItem = list.querySelector('.au-item.active');
-    if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+    const tracks = pack.tracks;
+    if (countEl) countEl.textContent = tracks.length + (tracks.length === 1 ? ' capítulo' : ' capítulos');
+    const key = 'hojear-audio-v1:' + b.id;
+    let i = 0;
+    let seeking = false;
+    const speeds = [1, 1.25, 1.5, 2, 0.75];
+    let speedIdx = 0;
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) || 'null');
-    if (saved && typeof saved.i === 'number') i = saved.i;
-    load(i, false);
-    if (saved && typeof saved.t === 'number' && saved.t > 2) {
-      const jump = () => { audio.currentTime = saved.t; audio.removeEventListener('loadedmetadata', jump); };
-      audio.addEventListener('loadedmetadata', jump);
+    function paintList() {
+      list.innerHTML = tracks.map((tr, n) =>
+        `<li><button type="button" class="au-item${n === i ? ' active' : ''}" data-i="${n}"><span class="au-item-n">${n + 1}</span><span class="au-item-t">${escapeHtml(tr.t)}</span><span class="au-item-d">${fmtTime(tr.s)}</span></button></li>`
+      ).join('');
+      list.querySelectorAll('.au-item').forEach(btn => {
+        btn.addEventListener('click', () => load(parseInt(btn.dataset.i, 10), true));
+      });
     }
-  } catch (_) {
-    load(0, false);
-  }
-
-  playBtn.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play().catch(() => {});
-      const V = window.etemenVisitas;
-      if (V && V.ping) {
-        try {
-          if (!sessionStorage.getItem('hojear-escucho:' + b.id)) {
-            sessionStorage.setItem('hojear-escucho:' + b.id, '1');
-            V.ping({ kind: 'escuchar', libro: b.id, path: '/biblioteca', force: true }).then(d => {
-              if (d) V.paintLibro(document.getElementById('libro-hits'), b.id);
-            });
-          }
-        } catch (_) {}
+    function save() {
+      try { localStorage.setItem(key, JSON.stringify({ i, t: audio.currentTime || 0 })); } catch (_) {}
+    }
+    function label() {
+      const tr = tracks[i];
+      if (nowEl) nowEl.textContent = 'Capítulo ' + (i + 1) + ' de ' + tracks.length + ' · ' + tr.t;
+      paintList();
+    }
+    function syncPlay() {
+      playBtn.textContent = audio.paused ? 'Escuchar' : 'Pausa';
+    }
+    function load(n, autoplay) {
+      i = Math.max(0, Math.min(tracks.length - 1, n));
+      const tr = tracks[i];
+      audio.src = tr.u;
+      audio.playbackRate = speeds[speedIdx];
+      audio.load();
+      label();
+      if (durEl) durEl.textContent = fmtTime(tr.s);
+      if (autoplay) {
+        audio.play().catch(() => {});
       }
-    } else audio.pause();
-  });
+      save();
+      const activeItem = list.querySelector('.au-item.active');
+      if (activeItem) activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-  back15?.addEventListener('click', () => {
-    audio.currentTime = Math.max(0, audio.currentTime - 15);
-    save();
-  });
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (saved && typeof saved.i === 'number') i = saved.i;
+      load(i, false);
+      if (saved && typeof saved.t === 'number' && saved.t > 2) {
+        const jump = () => { audio.currentTime = saved.t; audio.removeEventListener('loadedmetadata', jump); };
+        audio.addEventListener('loadedmetadata', jump);
+      }
+    } catch (_) {
+      load(0, false);
+    }
 
-  fwd15?.addEventListener('click', () => {
-    audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
-    save();
-  });
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        const V = window.etemenVisitas;
+        if (V && V.ping) {
+          try {
+            if (!sessionStorage.getItem('hojear-escucho:' + b.id)) {
+              sessionStorage.setItem('hojear-escucho:' + b.id, '1');
+              V.ping({ kind: 'escuchar', libro: b.id, path: '/biblioteca', force: true }).then(d => {
+                if (d) V.paintLibro(document.getElementById('libro-hits'), b.id);
+              });
+            }
+          } catch (_) {}
+        }
+      } else audio.pause();
+    });
 
-  speedBtn?.addEventListener('click', () => {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    const spd = speeds[speedIdx];
-    audio.playbackRate = spd;
-    speedBtn.textContent = spd + 'x';
-  });
-
-  document.getElementById('au-prev')?.addEventListener('click', () => {
-    if (audio.currentTime > 3) { audio.currentTime = 0; save(); }
-    else load(i - 1, true);
-  });
-  document.getElementById('au-next')?.addEventListener('click', () => load(i + 1, true));
-  audio.addEventListener('play', syncPlay);
-  audio.addEventListener('pause', syncPlay);
-  audio.addEventListener('ended', () => {
-    if (i + 1 < tracks.length) load(i + 1, true);
-    else { syncPlay(); save(); }
-  });
-  audio.addEventListener('timeupdate', () => {
-    if (seeking) return;
-    const d = audio.duration || tracks[i].s || 0;
-    if (seek && d) seek.value = String(Math.round((audio.currentTime / d) * 1000));
-    if (curEl) curEl.textContent = fmtTime(audio.currentTime);
-    if (durEl && d) durEl.textContent = fmtTime(d);
-  });
-  audio.addEventListener('pause', save);
-  let tick = 0;
-  audio.addEventListener('timeupdate', () => {
-    tick += 1;
-    if (tick % 8 === 0) save();
-  });
-  if (seek) {
-    seek.addEventListener('input', () => { seeking = true; });
-    seek.addEventListener('change', () => {
-      const d = audio.duration || tracks[i].s || 0;
-      if (d) audio.currentTime = (parseInt(seek.value, 10) / 1000) * d;
-      seeking = false;
+    back15?.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
       save();
     });
-  }
-  if (navigator.mediaSession) {
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: b.title,
-        artist: b.author,
-        album: 'Hojear'
+
+    fwd15?.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+      save();
+    });
+
+    speedBtn?.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      const spd = speeds[speedIdx];
+      audio.playbackRate = spd;
+      speedBtn.textContent = spd + 'x';
+    });
+
+    document.getElementById('au-prev')?.addEventListener('click', () => {
+      if (audio.currentTime > 3) { audio.currentTime = 0; save(); }
+      else load(i - 1, true);
+    });
+    document.getElementById('au-next')?.addEventListener('click', () => load(i + 1, true));
+    audio.addEventListener('play', syncPlay);
+    audio.addEventListener('pause', syncPlay);
+    audio.addEventListener('ended', () => {
+      if (i + 1 < tracks.length) load(i + 1, true);
+      else { syncPlay(); save(); }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (seeking) return;
+      const d = audio.duration || tracks[i].s || 0;
+      if (seek && d) seek.value = String(Math.round((audio.currentTime / d) * 1000));
+      if (curEl) curEl.textContent = fmtTime(audio.currentTime);
+      if (durEl && d) durEl.textContent = fmtTime(d);
+    });
+    audio.addEventListener('pause', save);
+    let tick = 0;
+    audio.addEventListener('timeupdate', () => {
+      tick += 1;
+      if (tick % 8 === 0) save();
+    });
+    if (seek) {
+      seek.addEventListener('input', () => { seeking = true; });
+      seek.addEventListener('change', () => {
+        const d = audio.duration || tracks[i].s || 0;
+        if (d) audio.currentTime = (parseInt(seek.value, 10) / 1000) * d;
+        seeking = false;
+        save();
       });
-      navigator.mediaSession.setActionHandler('play', () => audio.play());
-      navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-      navigator.mediaSession.setActionHandler('previoustrack', () => load(i - 1, true));
-      navigator.mediaSession.setActionHandler('nexttrack', () => load(i + 1, true));
-      navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); save(); });
-      navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); save(); });
-    } catch (_) {}
+    }
+    if (navigator.mediaSession) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: b.title,
+          artist: b.author,
+          album: 'Hojear'
+        });
+        navigator.mediaSession.setActionHandler('play', () => audio.play());
+        navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', () => load(i - 1, true));
+        navigator.mediaSession.setActionHandler('nexttrack', () => load(i + 1, true));
+        navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); save(); });
+        navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); save(); });
+      } catch (_) {}
+    }
+  }).catch(() => {
+    if (nowEl) nowEl.textContent = 'No se pudo cargar el catálogo de audio. Intenta recargar.';
+  });
+}
+
+function updateHeadMeta(meta) {
+  document.title = meta.title;
+  const setMeta = (selector, attrName, attrVal, content) => {
+    let el = document.head.querySelector(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attrName, attrVal);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', content);
+  };
+  setMeta('meta[name="description"]', 'name', 'description', meta.desc);
+  setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
+  setMeta('meta[property="og:description"]', 'property', 'og:description', meta.desc);
+  if (meta.canonical) {
+    let can = document.head.querySelector('link[rel="canonical"]');
+    if (!can) {
+      can = document.createElement('link');
+      can.setAttribute('rel', 'canonical');
+      document.head.appendChild(can);
+    }
+    can.setAttribute('href', meta.canonical);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);
+  }
+  const existingRobots = document.head.querySelector('meta[name="robots"]');
+  if (meta.noindex) {
+    setMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+  } else if (existingRobots) {
+    existingRobots.remove();
   }
 }
 
 function render() {
-  const b = books.find(x => x.id === selected) || books[0];
+  const visible = catalogList();
+  const hiddenMatch = allBooks().find(x => x.id === selected && x.hidden);
+  const isBookView = view === 'libro' || view === 'leer' || view === 'escuchar' || view === 'guia';
+  const b = visible.find(x => x.id === selected) || visible[0];
   document.body.classList.remove('reading-mode');
-  const page =
+  delete document.body.dataset.readerTheme;
+
+  const page = (isBookView && hiddenMatch) ? unavailableBookPage(hiddenMatch) :
     view === 'catalogo' ? catalogue() :
     view === 'libro' ? bookPage(b) :
     view === 'leer' ? internalReader(b) :
@@ -1789,9 +2043,83 @@ function render() {
     home();
   document.querySelector('#app').innerHTML = nav() + page + footer();
   document.body.classList.toggle('lib-mode', view === 'catalogo');
-  document.title = view === 'escuchar' ? 'Escuchar — ' + (b?.title || 'Hojear') : (view === 'inicio' ? 'Hojear' : (view === 'catalogo' ? 'Catálogo — Hojear' : 'Hojear — ' + (b?.title || 'Libros')));
+
+  const base = 'https://etemen.cl/biblioteca/';
+  const filtroParam = q.get('filtro');
+  const qParam = q.get('q');
+  let seo = {
+    title: 'Hojear — Biblioteca digital | ETEMEN',
+    desc: 'Lee clásicos gratis de dominio público. Busca un título o un autor, ábrelo y lee. Sin anuncios.',
+    canonical: base,
+    noindex: false
+  };
+  if (isBookView && hiddenMatch) {
+    seo = {
+      title: 'Obra no disponible — Hojear',
+      desc: 'Esta obra no se encuentra disponible en el catálogo público de Hojear.',
+      canonical: base + '?vista=catalogo',
+      noindex: true
+    };
+  } else if (view === 'catalogo') {
+    seo = {
+      title: (filtroParam ? filtroParam + ' — ' : '') + 'Catálogo — Hojear',
+      desc: 'Explora el catálogo completo de Hojear: clásicos, literatura chilena, revistas históricas, cómics y audiolibros en dominio público.',
+      canonical: base + '?vista=catalogo' + (filtroParam && !qParam ? '&filtro=' + encodeURIComponent(filtroParam) : ''),
+      noindex: Boolean(qParam)
+    };
+  } else if (view === 'leer' && b) {
+    seo = {
+      title: b.title + ' — ' + b.author + ' | Hojear',
+      desc: (b.desc || ('Lee ' + b.title + ' de ' + b.author + ' gratis en Hojear.')),
+      canonical: base + '?vista=leer&libro=' + encodeURIComponent(b.id)
+    };
+  } else if (view === 'libro' && b) {
+    seo = {
+      title: b.title + ' (' + b.author + ') — Ficha | Hojear',
+      desc: (b.desc || ('Ficha y acceso de lectura a ' + b.title + ' de ' + b.author + ' en Hojear.')),
+      canonical: base + '?vista=libro&libro=' + encodeURIComponent(b.id)
+    };
+  } else if (view === 'escuchar' && b) {
+    seo = {
+      title: 'Escuchar ' + b.title + ' — ' + b.author + ' | Hojear',
+      desc: 'Escucha el audiolibro libre de ' + b.title + ' (' + b.author + ') dentro de Hojear.',
+      canonical: base + '?vista=escuchar&libro=' + encodeURIComponent(b.id)
+    };
+  } else if (view === 'guias') {
+    seo = {
+      title: 'Guías de lectura — Hojear',
+      desc: 'Guías de lectura y preguntas de comprensión para clásicos y literatura chilena en Hojear.',
+      canonical: base + '?vista=guias'
+    };
+  } else if (view === 'guia' && b) {
+    seo = {
+      title: 'Guía de lectura: ' + b.title + ' — Hojear',
+      desc: 'Claves de lectura y preguntas de análisis para ' + b.title + ' de ' + b.author + '.',
+      canonical: base + '?vista=guia&libro=' + encodeURIComponent(b.id)
+    };
+  } else if (view === 'planes' || view === 'checkout' || view === 'unete' || view === 'como-funciona') {
+    seo = {
+      title: 'Hojear Plus — Para editoriales y publicaciones | ETEMEN',
+      desc: 'Hojear es gratis para leer. Hojear Plus ofrece un visor marca blanca para editoriales, revistas y academias.',
+      canonical: base + '?vista=planes'
+    };
+  } else if (view === 'recursos') {
+    seo = {
+      title: 'Fuentes y licencias — Hojear',
+      desc: 'De dónde provienen las obras de dominio público y las guías CC BY 4.0 de Hojear.',
+      canonical: base + '?vista=recursos'
+    };
+  } else if (view === 'rutas') {
+    seo = {
+      title: 'Rutas de lectura — Hojear',
+      desc: 'Cuatro caminos recomendados para empezar a leer clásicos en Hojear.',
+      canonical: base + '?vista=rutas'
+    };
+  }
+  updateHeadMeta(seo);
+
   document.querySelectorAll('script[data-book-ld]').forEach(s => s.remove());
-  if (b && (view === 'libro' || view === 'leer' || view === 'guia' || view === 'escuchar')) {
+  if (!hiddenMatch && b && isBookView) {
     const s = document.createElement('script');
     s.type = 'application/ld+json';
     s.dataset.bookLd = '1';
@@ -1808,15 +2136,17 @@ function render() {
     document.head.appendChild(s);
   }
   bindNav();
-  if (view === 'leer') leerLoader(b);
-  if (view === 'catalogo') bindCatalogue();
-  if (view === 'escuchar') bindListen(b);
+  if (!hiddenMatch) {
+    if (view === 'leer') leerLoader(b);
+    if (view === 'catalogo') bindCatalogue();
+    if (view === 'escuchar') bindListen(b);
+  }
   const V = window.etemenVisitas;
   if (V) {
-    if (view === 'leer' && b) V.ping({ kind: 'leer', libro: b.id, path: '/biblioteca' });
-    else if (view === 'libro' && b) V.ping({ kind: 'page', libro: b.id, path: '/biblioteca' });
+    if (!hiddenMatch && view === 'leer' && b) V.ping({ kind: 'leer', libro: b.id, path: '/biblioteca' });
+    else if (!hiddenMatch && view === 'libro' && b) V.ping({ kind: 'page', libro: b.id, path: '/biblioteca' });
     V.paintTotal();
-    if (b && (view === 'libro' || view === 'escuchar' || view === 'leer')) {
+    if (!hiddenMatch && b && (view === 'libro' || view === 'escuchar' || view === 'leer')) {
       V.paintLibro(document.getElementById('libro-hits'), b.id);
     }
   }
