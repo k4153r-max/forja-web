@@ -3,7 +3,7 @@
     salon: {
       titulo: "Salones & Spas",
       familia: "ETEMEN Agenda",
-      precio: "$45.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/luna/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Sal%C3%B3n",
       app: null,
@@ -18,7 +18,7 @@
     barberia: {
       titulo: "Barberías",
       familia: "ETEMEN Agenda",
-      precio: "$45.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/atelier/",
       trial: "/contacto/?producto=Nexo+Servicios&rubro=Barber%C3%ADa",
       app: null,
@@ -33,7 +33,7 @@
     taller: {
       titulo: "Talleres Mecánicos",
       familia: "ETEMEN Agenda",
-      precio: "$45.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/taller/",
       trial: "/contacto/?producto=Nexo+Taller&rubro=Taller",
       app: null,
@@ -200,7 +200,7 @@
     const perdidaCitas = citasPerdidas * 20000;
     const perdidaHoras = Math.round(horasDesorden * 12000 * 4.3);
     const totalPerdidaMes = perdidaCitas + perdidaHoras;
-    const ahorroNeto = Math.max(0, totalPerdidaMes - 45000);
+    const ahorroNeto = Math.max(0, totalPerdidaMes - 35000);
     roiVal.textContent = ahorroNeto.toLocaleString("es-CL", { style: "currency", currency: "CLP" }) + " / mes";
   };
 
