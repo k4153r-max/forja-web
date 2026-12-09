@@ -67,6 +67,8 @@ def main() -> int:
             errors.append(f"{bid}.txt conserva cierre PG")
         if re.search(r"<i>.*?</i>", txt, re.I | re.S):
             errors.append(f"{bid}.txt conserva etiquetas <i>")
+        if re.search(r"\[\[[^\]\n]*\|[^\]\n]*\]\]|Poema anterior:|Poema siguiente:|\[editar\]", txt, re.I):
+            errors.append(f"{bid}.txt conserva restos de navegación de Wikisource")
         for img in b.get("imagePages", []):
             img_path = ROOT / img.lstrip("/")
             if not img_path.exists():
