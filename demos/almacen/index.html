@@ -20,7 +20,7 @@
     <span class="sep">·</span>
     <a href="/demos/">Todas las demos</a>
     <span class="sep">·</span>
-    <a href="/nexo/#comercio">ETEMEN Comercio</a>
+    <a href="/nexo/#precios">ETEMEN Comercio</a>
   </div>
 
   <header class="d-header">
@@ -29,7 +29,7 @@
       <nav class="d-nav-links" aria-label="Principal">
         <a href="#video-demo">Video Demostrativo</a>
         <a href="#rubros">Catálogo & Stock</a>
-        <a href="#pos">Funciones POS</a>
+        <a href="#funciones-pos">Funciones POS</a>
         <a class="d-btn d-btn-fill d-btn-sm" href="/contacto/?producto=Nexo+Almacen" style="background:#e08a4a;color:#fff;border:none">Probar 14 Días →</a>
       </nav>
       <button class="d-nav-toggle" type="button" aria-label="Menú" aria-expanded="false">
@@ -51,7 +51,7 @@
           <a class="d-btn d-btn-fill" href="#video-demo" style="background:#e08a4a;color:#fff;border:none">▶️ Ver Video Demostrativo</a>
           <a class="d-btn d-btn-line" href="/contacto/?producto=Nexo+Almacen">Prueba Gratis (14 Días)</a>
         </div>
-        <div class="d-hero-meta">
+        <div class="d-hero-meta" id="funciones-pos" style="scroll-margin-top:120px">
           <div><strong>⚡ Venta Rápida</strong><span>Cobro al instante sin catálogo obligatorio</span></div>
           <div><strong>📓 Fiado Barrio</strong><span>Cuentas por vecino y abonos</span></div>
           <div><strong>💵 Cierre Caja</strong><span>Vuelto rápido y reporte de ganancias</span></div>
@@ -92,6 +92,8 @@
           <button type="button" onclick="loadScene(2)" id="sc-btn-2" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #2d3748;cursor:pointer">2. Fiado Vecinos</button>
           <button type="button" onclick="loadScene(3)" id="sc-btn-3" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #2d3748;cursor:pointer">3. Cierre Caja</button>
         </div>
+
+        <div id="demo-scene-content" style="margin-top:12px;padding:12px;background:#141822;border:1px solid #2d3748;border-radius:8px"></div>
 
         <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px;background:#e08a4a;color:#fff;border:none;text-align:center" href="/contacto/?producto=Nexo+Almacen">Solicitar prueba gratis para tu almacén (14 días) →</a>
       </aside>
@@ -179,7 +181,7 @@
       btn1.style.background = '#e08a4a';
       btn1.style.color = '#fff';
       btn1.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e08a4a;letter-spacing:.08em;margin-bottom:6px">Escena 1 · Cobro en Mostrador</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">⚡ Venta Rápida & Botones de Vuelto</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">El cajero digita <strong>$3.500</strong> en el POS, presiona el botón billete <strong>$10.000</strong> y ETEMEN Comercio calcula inmediatamente <strong>Vuelto: $6.500</strong> en pantalla gigante.</p>
@@ -191,7 +193,7 @@
       btn2.style.background = '#e08a4a';
       btn2.style.color = '#fff';
       btn2.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e08a4a;letter-spacing:.08em;margin-bottom:6px">Escena 2 · Cuaderno Digital de Barrio</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">📓 Registro de Fiado por Vecino</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">Llega un vecino recurrente: el cajero selecciona el perfil de cliente y registra el consumo a su libreta digital con 1 click.</p>
@@ -203,7 +205,7 @@
       btn3.style.background = '#e08a4a';
       btn3.style.color = '#fff';
       btn3.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e08a4a;letter-spacing:.08em;margin-bottom:6px">Escena 3 · Fin de Turno</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">📊 Cierre de Caja & Reporte de Ganancia</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">Al cerrar la jornada, ETEMEN Comercio compara el total de ventas en efectivo y tarjeta con el inventario descontado y entrega el margen exacto en pesos.</p>
@@ -213,6 +215,8 @@
       `;
     }
   }
+  loadScene(1);
   </script>
+  <script src="/js/demos.js"></script>
 </body>
 </html>
