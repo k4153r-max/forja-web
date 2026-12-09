@@ -257,7 +257,7 @@ function continueRail() {
 }
 
 function nav() {
-  return `<nav><div class="wrap nav-in"><a class="brand" href="${link('inicio')}">Hojear</a><button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">Menú</button><div class="nav-links"><a href="${link('catalogo')}">Catálogo</a><a href="${link('catalogo', '&filtro=audio')}">Audio</a><a href="${link('catalogo', '&filtro=Revista')}">Revistas</a><a href="${link('guias')}">Guías</a><a class="pill" href="/contacto/?producto=Hojear+Plus">Plus</a></div></div></nav>`;
+  return `<nav><div class="wrap nav-in"><a class="brand" href="${link('inicio')}">Hojear</a><button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">Menú</button><div class="nav-links"><a href="${link('catalogo')}">Catálogo</a><a href="${link('catalogo', '&filtro=audio')}">Audio</a><a href="${link('catalogo', '&filtro=Revista')}">Revistas</a><a href="${link('guias')}">Guías</a></div></div></nav>`;
 }
 function bindNav() {
   const toggle = document.querySelector('.nav-toggle');
@@ -271,7 +271,7 @@ function bindNav() {
   });
 }
 function footer() {
-  return `<footer class="footer"><div class="wrap foot"><span>Hojear · ETEMEN · dominio público y CC BY</span><span data-visitas hidden></span><span><a href="${link('catalogo')}">Catálogo</a> · <a href="${link('catalogo', '&filtro=Revista')}">Revistas</a> · <a href="${link('guias')}">Guías</a> · <a href="/contacto/?producto=Hojear+Plus">Plus</a></span></div></footer>`;
+  return `<footer class="footer"><div class="wrap foot"><span>Hojear · ETEMEN · dominio público y CC BY</span><span data-visitas hidden></span><span><a href="${link('catalogo')}">Catálogo</a> · <a href="${link('catalogo', '&filtro=Revista')}">Revistas</a> · <a href="${link('guias')}">Guías</a></span></div></footer>`;
 }
 
 function bookCard(b) {
@@ -689,22 +689,7 @@ function guidePage(b) {
 }
 
 function plans() {
-  return `<main class="page"><div class="wrap">
-    <span class="eyebrow">Plus</span>
-    <h1 style="font-size:clamp(2.4rem,5vw,4rem);max-width:760px">Gratis para leer. Plus para publicar.</h1>
-    <section class="study">
-      <article class="card"><h3>Hojear</h3>
-        <p><strong style="font:500 2.4rem var(--serif);color:var(--gold)">$0</strong></p>
-        <p>Catálogo, lector, audio y guías. Sin anuncios.</p>
-        <a class="button alt" href="${link('catalogo')}">Ver los libros</a>
-      </article>
-      <aside class="card"><h3>Hojear Plus</h3>
-        <p><strong style="font:500 1.2rem var(--serif);color:var(--gold)">Consultar · según publicación</strong></p>
-        <p>Visor para editoriales, revistas y academias: tu dominio, tu marca, sin anuncios.</p>
-        <a class="button" href="/contacto/?producto=Hojear+Plus">Consultar</a>
-      </aside>
-    </section>
-  </div></main>`;
+  return catalogue();
 }
 
 function checkout() {
@@ -734,11 +719,6 @@ function resources() {
         <p>${fmtN(audioCount())} títulos con audio LibriVox, aquí mismo.</p>
         <a class="button" href="${link('escuchar', '&libro=lazarillo')}">Probar con Lazarillo</a>
       </article>
-      <aside class="card">
-        <h3>Plus</h3>
-        <p>Si publicas, el visor puede ir con tu marca. Cotización por publicación.</p>
-        <a class="button alt" href="/contacto/?producto=Hojear+Plus">Consultar</a>
-      </aside>
     </section>
   </div></main>`;
 }
@@ -2034,12 +2014,12 @@ function render() {
     view === 'escuchar' ? listenPage(b) :
     view === 'guias' ? guideList() :
     view === 'guia' ? guidePage(b) :
-    view === 'planes' ? plans() :
-    view === 'checkout' ? checkout() :
+    view === 'planes' ? catalogue() :
+    view === 'checkout' ? catalogue() :
     view === 'recursos' ? resources() :
     view === 'rutas' ? routes() :
-    view === 'unete' ? join() :
-    view === 'como-funciona' ? how() :
+    view === 'unete' ? catalogue() :
+    view === 'como-funciona' ? catalogue() :
     home();
   document.querySelector('#app').innerHTML = nav() + page + footer();
   document.body.classList.toggle('lib-mode', view === 'catalogo');
@@ -2099,9 +2079,9 @@ function render() {
     };
   } else if (view === 'planes' || view === 'checkout' || view === 'unete' || view === 'como-funciona') {
     seo = {
-      title: 'Hojear Plus — Para editoriales y publicaciones | ETEMEN',
-      desc: 'Hojear es gratis para leer. Hojear Plus ofrece un visor marca blanca para editoriales, revistas y academias.',
-      canonical: base + '?vista=planes'
+      title: 'Catálogo — Hojear',
+      desc: 'Catálogo de libros de dominio público para leer en Hojear.',
+      canonical: base + '?vista=catalogo'
     };
   } else if (view === 'recursos') {
     seo = {
