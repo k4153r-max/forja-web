@@ -196,9 +196,9 @@
     if (!rangeCitas || !rangeStock || !roiVal) return;
     const citasPerdidas = parseInt(rangeCitas.value, 10) || 0;
     const horasDesorden = parseFloat(rangeStock.value) || 0;
-    // Estimado: cita promedio $20.000 CLP + hora perdida $12.000 CLP x 20 días laborales
+    // Estimado: cita promedio $20.000 CLP + horas semanales perdidas × $12.000 CLP × 4,3 semanas al mes
     const perdidaCitas = citasPerdidas * 20000;
-    const perdidaHoras = horasDesorden * 12000 * 20;
+    const perdidaHoras = Math.round(horasDesorden * 12000 * 4.3);
     const totalPerdidaMes = perdidaCitas + perdidaHoras;
     const ahorroNeto = Math.max(0, totalPerdidaMes - 45000);
     roiVal.textContent = ahorroNeto.toLocaleString("es-CL", { style: "currency", currency: "CLP" }) + " / mes";

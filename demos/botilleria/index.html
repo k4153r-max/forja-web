@@ -20,7 +20,7 @@
     <span class="sep">·</span>
     <a href="/demos/">Todas las demos</a>
     <span class="sep">·</span>
-    <a href="/nexo/#comercio">ETEMEN Comercio</a>
+    <a href="/nexo/#precios">ETEMEN Comercio</a>
   </div>
 
   <header class="d-header">
@@ -28,8 +28,8 @@
       <a href="/demos/botilleria/" class="d-brand"><span class="mark" style="background:#3b82f6;color:#fff">🍷</span> La Esquina Fría</a>
       <nav class="d-nav-links" aria-label="Principal">
         <a href="#video-demo">Video Demostrativo</a>
-        <a href="#rubros">Cervezas & Licores</a>
-        <a href="#pos">Funciones POS</a>
+        <a href="#video-demo" onclick="loadSceneBotilleria(1)">Cervezas & Licores</a>
+        <a href="#funciones-pos">Funciones POS</a>
         <a class="d-btn d-btn-fill d-btn-sm" href="/contacto/?producto=Nexo+Botilleria" style="background:#3b82f6;color:#fff;border:none">Probar 14 Días →</a>
       </nav>
       <button class="d-nav-toggle" type="button" aria-label="Menú" aria-expanded="false">
@@ -51,7 +51,7 @@
           <a class="d-btn d-btn-fill" href="#video-demo" style="background:#3b82f6;color:#fff;border:none">▶️ Ver Video Demostrativo</a>
           <a class="d-btn d-btn-line" href="/contacto/?producto=Nexo+Botilleria">Prueba Gratis (14 Días)</a>
         </div>
-        <div class="d-hero-meta">
+        <div class="d-hero-meta" id="funciones-pos" style="scroll-margin-top:120px">
           <div><strong>❄️ Alta Rotación</strong><span>Venta rápida de noche sin demoras</span></div>
           <div><strong>📦 Packs & Combos</strong><span>Pisco + Bebida + Hielo en 1 click</span></div>
           <div><strong>🔒 Cuadre de Caja</strong><span>Control estricto de turno nocturno</span></div>
@@ -59,7 +59,7 @@
       </div>
 
       <!-- REPRODUCTOR / WALKTHROUGH INTERACTIVO EN VIDEO CON IMAGEN REAL -->
-      <aside class="d-hero-card" id="video-demo" style="background:#172238;border:1px solid #263654;padding:20px">
+      <aside class="d-hero-card" id="video-demo" style="background:#172238;border:1px solid #263654;padding:20px;scroll-margin-top:110px">
         <div class="card-head" style="margin-bottom:12px">
           <h3 style="display:flex;align-items:center;gap:8px">
             <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;box-shadow:0 0 8px #ef4444"></span>
@@ -91,6 +91,8 @@
           <button type="button" onclick="loadSceneBotilleria(2)" id="scb-btn-2" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #263654;cursor:pointer">2. Vuelto Noche</button>
           <button type="button" onclick="loadSceneBotilleria(3)" id="scb-btn-3" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #263654;cursor:pointer">3. Cuadre Turno</button>
         </div>
+
+        <div id="demo-scene-content" style="margin-top:12px;padding:12px;background:#141822;border:1px solid #263654;border-radius:8px"></div>
 
         <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px;background:#3b82f6;color:#fff;border:none;text-align:center" href="/contacto/?producto=Nexo+Botilleria">Solicitar prueba gratis por 14 días para tu Botillería →</a>
       </aside>
@@ -137,7 +139,7 @@
       btn1.style.background = '#3b82f6';
       btn1.style.color = '#fff';
       btn1.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#3b82f6;letter-spacing:.08em;margin-bottom:6px">Escena 1 · Ventanilla Nocturna</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">🍷 Venta de Packs Promocionales en 1 Click</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">El cajero presiona el botón del pack <strong>Pisco Mistral + Bebida 1.5L + Bolsa Hielo</strong>: ETEMEN Comercio agrega los 3 ítems y descuenta automáticamente del stock helado.</p>
@@ -149,7 +151,7 @@
       btn2.style.background = '#3b82f6';
       btn2.style.color = '#fff';
       btn2.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#3b82f6;letter-spacing:.08em;margin-bottom:6px">Escena 2 · Cobro al Paso</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">💵 Vuelto Rápido para Evitar Filas de Noche</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">En compras de $7.500 con billete de $20.000, los botones de billetes en pantalla muestran en tamaño gigante <strong>Vuelto: $12.500</strong>.</p>
@@ -161,7 +163,7 @@
       btn3.style.background = '#3b82f6';
       btn3.style.color = '#fff';
       btn3.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#3b82f6;letter-spacing:.08em;margin-bottom:6px">Escena 3 · Cierre de Turno</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">🔒 Cuadre de Caja Nocturno</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">Al terminar la noche, se genera el reporte de ventas por cajero, total de efectivo recibido y desglose de pagos por débito.</p>
@@ -171,6 +173,8 @@
       `;
     }
   }
+  loadSceneBotilleria(1);
   </script>
+  <script src="/js/demos.js"></script>
 </body>
 </html>

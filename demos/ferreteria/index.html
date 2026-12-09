@@ -20,7 +20,7 @@
     <span class="sep">·</span>
     <a href="/demos/">Todas las demos</a>
     <span class="sep">·</span>
-    <a href="/nexo/#comercio">ETEMEN Comercio</a>
+    <a href="/nexo/#precios">ETEMEN Comercio</a>
   </div>
 
   <header class="d-header">
@@ -28,8 +28,8 @@
       <a href="/demos/ferreteria/" class="d-brand"><span class="mark" style="background:#e36c12;color:#fff">🔨</span> Herramientas del Sur</a>
       <nav class="d-nav-links" aria-label="Principal">
         <a href="#video-demo">Video Demostrativo</a>
-        <a href="#rubros">Herramientas & Materiales</a>
-        <a href="#maestros">Cuentas de Maestros</a>
+        <a href="#video-demo" onclick="loadSceneFerreteria(1)">Herramientas & Materiales</a>
+        <a href="#video-demo" onclick="loadSceneFerreteria(2)">Cuentas de Maestros</a>
         <a class="d-btn d-btn-fill d-btn-sm" href="/contacto/?producto=Nexo+Ferreteria" style="background:#e36c12;color:#fff;border:none">Probar 14 Días →</a>
       </nav>
       <button class="d-nav-toggle" type="button" aria-label="Menú" aria-expanded="false">
@@ -59,7 +59,7 @@
       </div>
 
       <!-- REPRODUCTOR / WALKTHROUGH INTERACTIVO EN VIDEO CON IMAGEN REAL -->
-      <aside class="d-hero-card" id="video-demo" style="background:#1a202c;border:1px solid #2d3748;padding:20px">
+      <aside class="d-hero-card" id="video-demo" style="background:#1a202c;border:1px solid #2d3748;padding:20px;scroll-margin-top:110px">
         <div class="card-head" style="margin-bottom:12px">
           <h3 style="display:flex;align-items:center;gap:8px">
             <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;box-shadow:0 0 8px #ef4444"></span>
@@ -91,6 +91,8 @@
           <button type="button" onclick="loadSceneFerreteria(2)" id="scf-btn-2" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #2d3748;cursor:pointer">2. Cuentas Maestros</button>
           <button type="button" onclick="loadSceneFerreteria(3)" id="scf-btn-3" style="flex:1;padding:6px;font-size:11px;font-weight:700;border-radius:6px;background:#141822;color:#94a3b8;border:1px solid #2d3748;cursor:pointer">3. Sugerido Stock</button>
         </div>
+
+        <div id="demo-scene-content" style="margin-top:12px;padding:12px;background:#141822;border:1px solid #2d3748;border-radius:8px"></div>
 
         <a class="d-btn d-btn-fill d-btn-block" style="margin-top:16px;background:#e36c12;color:#fff;border:none;text-align:center" href="/contacto/?producto=Nexo+Ferreteria">Solicitar prueba gratis por 14 días para tu Ferretería →</a>
       </aside>
@@ -137,7 +139,7 @@
       btn1.style.background = '#e36c12';
       btn1.style.color = '#fff';
       btn1.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e36c12;letter-spacing:.08em;margin-bottom:6px">Escena 1 · Mostrador Ferretero</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">⚙️ Búsqueda por SKU & Medidas de Fijación</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">El vendedor teclea <code>autoperforante 1 5/8</code> y ETEMEN Comercio lista instantáneamente el precio por unidad, caja de 500 y ubicación exacta en estantería.</p>
@@ -149,7 +151,7 @@
       btn2.style.background = '#e36c12';
       btn2.style.color = '#fff';
       btn2.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e36c12;letter-spacing:.08em;margin-bottom:6px">Escena 2 · Cuenta Corriente</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">👷 Crédito a Maestros & Estado de Cuenta</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">El maestro retira materiales para su obra: se carga a su cuenta con límite de crédito prefijado y se imprime el ticket de retiro.</p>
@@ -161,7 +163,7 @@
       btn3.style.background = '#e36c12';
       btn3.style.color = '#fff';
       btn3.style.border = 'none';
-      content.innerHTML = `
+      if (content) content.innerHTML = `
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#e36c12;letter-spacing:.08em;margin-bottom:6px">Escena 3 · Control de Inventario</div>
         <h4 style="font-size:16px;color:#fff;margin:0 0 8px">📦 Reporte de Reorden & Stock Crítico</h4>
         <p style="font-size:12.5px;color:#94a3b8;margin:0 0 12px">El sistema marca en rojo las brochas de 2" y galones de esmalte con stock bajo el mínimo e indica el costo estimado de reposición.</p>
@@ -171,6 +173,8 @@
       `;
     }
   }
+  loadSceneFerreteria(1);
   </script>
+  <script src="/js/demos.js"></script>
 </body>
 </html>
