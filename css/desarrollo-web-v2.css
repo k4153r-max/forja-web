@@ -1039,3 +1039,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .cyber-card-title { color: var(--text-main) !important; }
 .form-group-label { color: var(--text-main) !important; }
+
+@media (max-width: 480px) {
+  .cyber-nav-inner { gap: 10px; }
+  .cyber-logo { gap: 8px; min-width: 0; }
+  .cyber-logo-mark { width: 32px; height: 32px; font-size: 0.95rem; flex-shrink: 0; }
+  .cyber-logo-title { font-size: 1rem; letter-spacing: 0.08em; }
+  .cyber-logo-sub { font-size: 0.6rem; letter-spacing: 0.12em; }
+  .cyber-nav-cta { padding: 8px 12px; font-size: 0.72rem; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0; }
+}

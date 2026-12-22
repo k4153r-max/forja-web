@@ -68,20 +68,100 @@
   const mobileMq = window.matchMedia("(max-width: 640px)");
 
   function syncPad() {
-    const h = root.offsetHeight || 0;
-    const extra = mobileMq.matches ? 24 : 18;
+    const h = Math.max(root.offsetHeight || 0, mobileMq.matches ? 48 : 0);
+    const extra = mobileMq.matches ? 28 : 18;
     document.documentElement.style.setProperty("--enki-clear", Math.ceil(h + extra) + "px");
     if (!footer) return;
     footer.style.paddingBottom = "calc(" + footer.dataset.enkiPad + " + var(--enki-clear))";
   }
 
   const blockers = "footer a, footer button, .contact-aside a, button, .btn, .terminal-action-btn, .nav-cta, input, select, textarea";
+  const mobileBlocks = [
+    "a", "button", "input", "select", "textarea", "label", "summary",
+    "[role='button']", ".btn", ".nav-cta", ".terminal-action-btn",
+    ".cyber-btn", ".cyber-nav-cta", ".option-card-label",
+    ".status-chip", ".agenda-status", ".agenda-tag", ".agenda-sample-badge",
+    ".tag", ".tech-tag", ".pill", ".hud-pill", ".badge", ".chip",
+    ".d-sticky-book", ".wa-float", ".shot-frame", "img", "svg", "video", "iframe"
+  ].join(", ");
+
+  const textRange = document.createRange();
+  const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1, OPTION: 1 };
+
+  function overlaps(a, b) {
+    return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+  }
+
+  function isElementVisible(el) {
+    const cs = getComputedStyle(el);
+    return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.02;
+  }
+
+  function hasMobileCollision(base) {
+    const pad = 8;
+    const box = {
+      left: base.left - pad,
+      top: base.top - pad,
+      right: base.right + pad,
+      bottom: base.bottom + pad
+    };
+
+    const vw = window.innerWidth || 0;
+    const vh = window.innerHeight || 0;
+
+    const nodes = document.querySelectorAll(mobileBlocks);
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (root.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      if (el.tagName === "svg" && r.width > vw * 0.9 && r.height > vh * 0.9) continue;
+      if (!overlaps(r, box)) continue;
+      if (isElementVisible(el)) return true;
+    }
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
+      const parent = node.parentElement;
+      if (!parent || SKIP_TAGS[parent.tagName] || root.contains(parent)) continue;
+      const pr = parent.getBoundingClientRect();
+      if (pr.width < 1 || pr.height < 1 || !overlaps(pr, box)) continue;
+      if (!isElementVisible(parent)) continue;
+      textRange.selectNodeContents(node);
+      const rects = textRange.getClientRects();
+      for (let j = 0; j < rects.length; j++) {
+        const r = rects[j];
+        if (r.width < 1 || r.height < 1) continue;
+        if (overlaps(r, box)) return true;
+      }
+    }
+    return false;
+  }
+
+  function setOccluded(occluded) {
+    root.classList.toggle("is-occluded", occluded);
+    if (occluded) {
+      root.setAttribute("aria-hidden", "true");
+      mascot.setAttribute("tabindex", "-1");
+    } else {
+      root.removeAttribute("aria-hidden");
+      mascot.removeAttribute("tabindex");
+    }
+  }
 
   function avoid() {
     root.style.translate = "0 0";
-    if (mobileMq.matches) return;
     const base = root.getBoundingClientRect();
     if (!base.width || !base.height) return;
+
+    if (mobileMq.matches) {
+      setOccluded(hasMobileCollision(base));
+      return;
+    }
+
+    setOccluded(false);
     const nodes = document.querySelectorAll(blockers);
     let shift = 0;
     for (let pass = 0; pass < 5; pass++) {
@@ -131,15 +211,18 @@
   function reveal() {
     if (revealed) return;
     revealed = true;
+    syncPad();
+    avoid();
     root.style.visibility = "";
     root.classList.add("is-ready");
-    syncPad();
     schedule();
   }
 
-  if (img) img.addEventListener("load", () => { syncPad(); schedule(); });
-  window.addEventListener("scroll", schedule, { passive: true });
+  if (img) img.addEventListener("load", () => { syncPad(); avoid(); });
+  window.addEventListener("scroll", () => { avoid(); }, { passive: true });
   window.addEventListener("resize", () => { syncPad(); schedule(); });
+  window.addEventListener("orientationchange", () => { syncPad(); schedule(); });
+  document.addEventListener("click", () => { window.setTimeout(avoid, 60); }, { passive: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => { syncPad(); schedule(); });
   }

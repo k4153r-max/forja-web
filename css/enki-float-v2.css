@@ -12,12 +12,26 @@
   max-width: calc(100vw - 24px - env(safe-area-inset-right));
   margin: 0;
   pointer-events: none;
+  transition: opacity 140ms ease;
 }
 
 .enki-float-bubble,
 .enki-float-mascot,
 .enki-float-x {
   pointer-events: auto;
+}
+
+.enki-float.is-occluded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+.enki-float.is-occluded .enki-float-bubble,
+.enki-float.is-occluded .enki-float-mascot,
+.enki-float.is-occluded .enki-float-x {
+  pointer-events: none;
 }
 
 .enki-float-bubble {
@@ -127,7 +141,7 @@
   50% { translate: 0 -5px; }
 }
 
-/* En celular: solo avatar compacto con respaldo sutil, sin burbuja de texto encima del contenido */
+/* En celular: solo avatar compacto circular (48x48) que se oculta si choca con texto o botones */
 @media (max-width: 640px) {
   .enki-float {
     right: max(10px, env(safe-area-inset-right));
@@ -140,13 +154,24 @@
   .enki-float-mascot,
   .enki-float.is-min .enki-float-mascot {
     width: 48px;
+    height: 48px;
     padding: 3px;
-    background: rgba(11, 11, 12, 0.88);
+    overflow: hidden;
+    background: rgba(11, 11, 12, 0.9);
     border: 1px solid rgba(196, 137, 74, 0.55);
     border-radius: 50%;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
+  .enki-float-bob,
+  .enki-float-mascot picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
   .enki-float-mascot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     border-radius: 50%;
   }
   .enki-float-bob {
@@ -155,8 +180,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .enki-float,
   .enki-float-bubble,
   .enki-float-bob {
+    transition: none !important;
     animation: none !important;
   }
 }

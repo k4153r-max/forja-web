@@ -38,6 +38,42 @@
   .page-agenda .nav-links { top: 72px; }
 }
 
+/* Encabezado estable en pantallas angostas: evita choques o cortes en 360px y 390px */
+.nav .logo,
+.nav .nav-toggle {
+  flex-shrink: 0;
+}
+.nav .uptime-widget {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 440px) {
+  .nav-inner {
+    gap: 6px;
+  }
+  .nav .logo {
+    gap: 8px;
+  }
+  .nav .logo-wordmark .tagline {
+    letter-spacing: 0.1em;
+  }
+  .nav .uptime-widget {
+    padding: 3px 8px;
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .nav .uptime-widget .uptime-widget-win {
+    display: inline;
+    font-size: 10px;
+  }
+}
+@media (max-width: 385px) {
+  .nav .uptime-widget .uptime-widget-label {
+    display: none;
+  }
+}
+
 .hero-meta { flex-wrap: wrap; }
 
 .hero-sell {
