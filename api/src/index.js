@@ -13,9 +13,9 @@ const VISIT_KINDS = new Set(["page", "leer", "escuchar"]);
 
 const PATH_REDIRECTS = [
   [/^\/umbral(\/|$)/i, "https://etemen.cl/hojear/"],
-  [/^\/nexus(\/|$)/i, "https://etemen.cl/nexo/"],
-  [/^\/minimarket(\/|$)/i, "https://etemen.cl/nexo/minimarkets/"],
-  [/^\/bodega(\/|$)/i, "https://etemen.cl/nexo/"],
+  [/^\/nexus(\/|$)/i, "https://etemen.cl/agenda/"],
+  [/^\/minimarket(\/|$)/i, "https://etemen.cl/agenda/minimarkets/"],
+  [/^\/bodega(\/|$)/i, "https://etemen.cl/agenda/"],
 ];
 
 function encodeSubject(s) {
@@ -211,6 +211,17 @@ function pathRedirect(url) {
 
 const PRODUCTOS = new Set([
   "General",
+  // Valores actuales con marca ETEMEN
+  "Prueba 14 dias",
+  "ETEMEN Agenda",
+  "ETEMEN Salones",
+  "ETEMEN Taller",
+  "ETEMEN Comercio",
+  "ETEMEN Ferreteria",
+  "ETEMEN Almacen",
+  "ETEMEN Botilleria",
+  "Desarrollo Web",
+  // Valores heredados aceptados por compatibilidad hacia atrás
   "Nexo Trial",
   "Nexo",
   "Nexo Servicios",

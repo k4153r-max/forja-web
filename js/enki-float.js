@@ -65,9 +65,12 @@
     footer.dataset.enkiPad = getComputedStyle(footer).paddingBottom || "0px";
   }
 
+  const mobileMq = window.matchMedia("(max-width: 640px)");
+
   function syncPad() {
     const h = root.offsetHeight || 0;
-    document.documentElement.style.setProperty("--enki-clear", Math.ceil(h + 18) + "px");
+    const extra = mobileMq.matches ? 24 : 18;
+    document.documentElement.style.setProperty("--enki-clear", Math.ceil(h + extra) + "px");
     if (!footer) return;
     footer.style.paddingBottom = "calc(" + footer.dataset.enkiPad + " + var(--enki-clear))";
   }
@@ -76,6 +79,7 @@
 
   function avoid() {
     root.style.translate = "0 0";
+    if (mobileMq.matches) return;
     const base = root.getBoundingClientRect();
     if (!base.width || !base.height) return;
     const nodes = document.querySelectorAll(blockers);
@@ -146,7 +150,7 @@
 
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "/css/enki-float-v1.css";
+  css.href = "/css/enki-float-v2.css";
   css.setAttribute("data-enki", "");
   let cssState = "wait";
   css.addEventListener("load", () => { cssState = "ok"; reveal(); });

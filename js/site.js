@@ -11,13 +11,13 @@ var ETEMEN_WHATSAPP = "";
   if (year) year.textContent = String(new Date().getFullYear());
 
   document.querySelectorAll("nav.nav-links").forEach((navEl) => {
-    if (navEl.querySelector('a[href="/nexo/salones/"], a[href="/nexo/salones"]')) return;
-    const agenda = navEl.querySelector('a[href="/nexo/"], a[href="/nexo"]');
+    if (navEl.querySelector('a[href="/agenda/salones/"], a[href="/agenda/salones"]')) return;
+    const agenda = navEl.querySelector('a[href="/agenda/"], a[href="/agenda"]');
     if (!agenda) return;
     const a = document.createElement("a");
-    a.href = "/nexo/salones/";
+    a.href = "/agenda/salones/";
     a.textContent = "Salones";
-    if (location.pathname.indexOf("/nexo/salones") === 0) a.classList.add("active");
+    if (location.pathname.indexOf("/agenda/salones") === 0) a.classList.add("active");
     agenda.insertAdjacentElement("afterend", a);
   });
 
@@ -39,7 +39,7 @@ var ETEMEN_WHATSAPP = "";
   if (!document.querySelector('link[data-venta]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/css/venta-v1.css";
+    css.href = "/css/venta-v2.css";
     css.setAttribute("data-venta", "");
     document.head.appendChild(css);
   }
@@ -86,12 +86,12 @@ var ETEMEN_WHATSAPP = "";
     a.href = STATUS_URL;
     a.target = "_blank";
     a.rel = "noopener";
-    a.title = "Estado público de ETEMEN.cl (Monitoreo UptimeRobot)";
+    a.title = "Estado público de etemen.cl";
     a.innerHTML =
       '<span class="uptime-widget-dot" aria-hidden="true"></span>' +
-      '<span class="uptime-widget-label">ETEMEN.cl</span>' +
+      '<span class="uptime-widget-label">etemen.cl</span>' +
       '<span class="uptime-widget-pct" data-uptime-pct>99.9%</span>' +
-      '<span class="uptime-widget-win">OK</span>';
+      '<span class="uptime-widget-win">Activo</span>';
     return a;
   };
 
@@ -110,14 +110,14 @@ var ETEMEN_WHATSAPP = "";
       el.classList.toggle("is-down", !!state.down);
       el.classList.toggle("is-unknown", unknown);
       if (pct) pct.textContent = state.pct || "—";
-      if (win) win.textContent = state.down ? "DOWN" : (unknown ? "N/D" : "OK");
+      if (win) win.textContent = state.down ? "Con aviso" : (unknown ? "Sin datos" : "Activo");
       const label = state.down
         ? "Incidencia detectada"
         : unknown
         ? "Estado no disponible"
-        : "Monitoreo 24/7 · Sitio operativo";
+        : "Monitoreo 24/7 · Sitio funcionando";
       el.setAttribute("title", `${label} (${state.pct || "—"})`);
-      el.setAttribute("aria-label", `Estado de ETEMEN.cl: ${state.pct || "—"} Uptime`);
+      el.setAttribute("aria-label", `Estado de etemen.cl: ${state.pct || "—"} disponible`);
     });
   };
 

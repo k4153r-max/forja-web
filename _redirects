@@ -1,0 +1,16 @@
+# Redirecciones permanentes 301 de rutas antiguas /nexo/ hacia /agenda/
+/nexo                /agenda/              301
+/nexo/               /agenda/              301
+/nexo/salones        /agenda/salones/      301
+/nexo/salones/       /agenda/salones/      301
+/nexo/barberias      /agenda/barberias/    301
+/nexo/barberias/     /agenda/barberias/    301
+/nexo/talleres       /agenda/talleres/     301
+/nexo/talleres/      /agenda/talleres/     301
+/nexo/ferreterias    /agenda/ferreterias/  301
+/nexo/ferreterias/   /agenda/ferreterias/  301
+/nexo/minimarkets    /agenda/minimarkets/  301
+/nexo/minimarkets/   /agenda/minimarkets/  301
+/nexo/botillerias    /agenda/botillerias/  301
+/nexo/botillerias/   /agenda/botillerias/  301
+/nexo/*              /agenda/:splat        301

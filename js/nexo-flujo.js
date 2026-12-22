@@ -5,7 +5,7 @@
       familia: "ETEMEN Agenda",
       precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/luna/",
-      trial: "/contacto/?producto=Nexo+Servicios&rubro=Sal%C3%B3n",
+      trial: "/contacto/?producto=ETEMEN+Salones&rubro=Sal%C3%B3n",
       app: null,
       reserva: null,
       items: [
@@ -20,7 +20,7 @@
       familia: "ETEMEN Agenda",
       precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/atelier/",
-      trial: "/contacto/?producto=Nexo+Servicios&rubro=Barber%C3%ADa",
+      trial: "/contacto/?producto=ETEMEN+Salones&rubro=Barber%C3%ADa",
       app: null,
       reserva: null,
       items: [
@@ -35,7 +35,7 @@
       familia: "ETEMEN Agenda",
       precio: "$35.000/mes · setup $100.000 · IVA incluido",
       demo: "/demos/taller/",
-      trial: "/contacto/?producto=Nexo+Taller&rubro=Taller",
+      trial: "/contacto/?producto=ETEMEN+Taller&rubro=Taller",
       app: null,
       reserva: null,
       items: [
@@ -50,7 +50,7 @@
       familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/ferreteria/",
-      trial: "/contacto/?producto=Nexo+Ferreteria&rubro=Ferreter%C3%ADa",
+      trial: "/contacto/?producto=ETEMEN+Ferreteria&rubro=Ferreter%C3%ADa",
       app: null,
       reserva: null,
       items: [
@@ -65,7 +65,7 @@
       familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/almacen/",
-      trial: "/contacto/?producto=Nexo+Almacen&rubro=Minimarket",
+      trial: "/contacto/?producto=ETEMEN+Almacen&rubro=Minimarket",
       app: null,
       reserva: null,
       items: [
@@ -80,7 +80,7 @@
       familia: "ETEMEN Comercio",
       precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
       demo: "/demos/botilleria/",
-      trial: "/contacto/?producto=Nexo+Botilleria&rubro=Botiller%C3%ADa",
+      trial: "/contacto/?producto=ETEMEN+Botilleria&rubro=Botiller%C3%ADa",
       app: null,
       reserva: null,
       items: [

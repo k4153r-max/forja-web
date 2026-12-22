@@ -1,0 +1,338 @@
+/* Venta v2 — portada clara, precios legibles, agenda visual y navegación estable.
+   Archivo nuevo: Cloudflare cachea el CSS por nombre. */
+
+/* Con el enlace Salones, la fila del menú se sale entre el corte móvil (639px) y ~1040px. */
+@media (max-width: 1040px) {
+  .nav-toggle { display: flex; }
+  .nav .wrap { position: static; }
+  .nav-inner { gap: 8px; min-width: 0; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #0B0B0C;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+    padding: 8px 16px 16px;
+    z-index: 50;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+  }
+  .nav-links .nav-cta {
+    margin-top: 12px;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 0;
+  }
+}
+
+/* /agenda/ tiene la barra un poco más alta */
+@media (max-width: 1040px) {
+  .page-agenda .nav-links { top: 72px; }
+}
+
+.hero-meta { flex-wrap: wrap; }
+
+.hero-sell {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .hero-sell {
+    grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    gap: 36px;
+  }
+}
+
+.hero-sell h1 {
+  font-size: clamp(1.95rem, 4.3vw, 3.1rem);
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+
+/* Estado público más discreto y en español simple */
+.uptime-widget--hero {
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  background: rgba(244, 241, 234, 0.04);
+  border-color: rgba(244, 241, 234, 0.14);
+  box-shadow: none;
+}
+.uptime-widget--hero .uptime-widget-win {
+  font-size: 12px;
+  color: rgba(244, 241, 234, 0.72);
+}
+
+/* Precios legibles con contraste alto y tipografía de texto normal */
+.hero-price {
+  margin-top: 18px;
+  max-width: 40rem;
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #F4F1EA;
+  background: rgba(196, 137, 74, 0.12);
+  border-left: 3px solid #D9A870;
+  padding: 10px 14px;
+}
+.hero-price strong {
+  color: #F3C48B;
+  font-weight: 700;
+}
+
+.product-block-meta {
+  font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #EFEAE0;
+  background: rgba(244, 241, 234, 0.04);
+  border: 1px solid rgba(196, 137, 74, 0.28);
+  padding: 10px 12px;
+}
+.product-block-meta strong {
+  color: #F3C48B;
+  font-weight: 700;
+}
+
+.hero-also {
+  margin-top: 14px;
+  max-width: 40rem;
+  color: rgba(244, 241, 234, 0.72);
+  font-size: 0.98rem;
+}
+.hero-also a { color: #F4F1EA; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Vista previa visual de una agenda real (ejemplo) */
+.agenda-sample {
+  border: 1px solid rgba(196, 137, 74, 0.36);
+  background: #141416;
+  min-width: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.agenda-sample-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: #1B1B1F;
+  border-bottom: 1px solid rgba(196, 137, 74, 0.24);
+}
+.agenda-sample-title {
+  font-family: "Archivo", "Helvetica Neue", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #F4F1EA;
+  letter-spacing: -0.01em;
+}
+.agenda-sample-badge {
+  font-family: "Source Sans 3", "Source Sans Pro", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #F3C48B;
+  background: rgba(196, 137, 74, 0.16);
+  border: 1px solid rgba(196, 137, 74, 0.38);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.agenda-sample-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  background: rgba(244, 241, 234, 0.02);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+  font-size: 0.82rem;
+  color: rgba(244, 241, 234, 0.72);
+}
+.agenda-sample-sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.agenda-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.agenda-dot--wa { background: #00C9A7; }
+.agenda-dot--pay { background: #D9A870; }
+
+.agenda-row {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+  align-items: start;
+}
+.agenda-row--free {
+  background: rgba(244, 241, 234, 0.02);
+}
+.agenda-row time {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #F3C48B;
+  padding-top: 2px;
+}
+.agenda-slot {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.agenda-slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.agenda-service {
+  font-weight: 600;
+  color: #F4F1EA;
+  line-height: 1.25;
+}
+.agenda-client {
+  font-size: 0.84rem;
+  color: rgba(244, 241, 234, 0.65);
+}
+.agenda-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.agenda-status--confirmed {
+  color: #7CEAD4;
+  background: rgba(0, 201, 167, 0.14);
+  border: 1px solid rgba(0, 201, 167, 0.35);
+}
+.agenda-status--paid {
+  color: #F3C48B;
+  background: rgba(196, 137, 74, 0.16);
+  border: 1px solid rgba(196, 137, 74, 0.42);
+}
+.agenda-status--free {
+  color: rgba(244, 241, 234, 0.78);
+  background: transparent;
+  border: 1px dashed rgba(244, 241, 234, 0.3);
+}
+.agenda-status--reminded {
+  color: #B7B0FF;
+  background: rgba(139, 124, 247, 0.16);
+  border: 1px solid rgba(139, 124, 247, 0.38);
+}
+.agenda-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.agenda-tag {
+  font-size: 0.75rem;
+  color: rgba(244, 241, 234, 0.78);
+  background: rgba(244, 241, 234, 0.06);
+  border: 1px solid rgba(244, 241, 234, 0.1);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.agenda-tag--wa {
+  border-color: rgba(0, 201, 167, 0.3);
+  color: #9BF2E1;
+}
+.agenda-tag--pay {
+  border-color: rgba(196, 137, 74, 0.32);
+  color: #F3C48B;
+}
+
+@media (max-width: 480px) {
+  .agenda-row {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    padding: 10px 12px;
+  }
+}
+
+.hero-aside-note {
+  margin-top: 10px;
+  color: rgba(244, 241, 234, 0.68);
+  font-size: 0.92rem;
+}
+
+/* La etiqueta "Más elegido" no tiene un dato que la sostenga. */
+.price-card.featured::before {
+  content: none;
+}
+
+/* /agenda/: el hero cinematográfico dejaba el producto fuera de la primera pantalla. */
+.page-agenda .hero {
+  padding: 72px 0 48px;
+}
+.page-agenda .hero h1 {
+  max-width: 12em;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+}
+.page-agenda .hero-price {
+  margin-inline: auto;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+/* Botón de WhatsApp. No se muestra si no hay número (atributo hidden). */
+.wa-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  background: #10241e;
+  color: #F4F1EA;
+  border: 1px solid #00C9A7;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.wa-float[hidden] { display: none !important; }
+
+.shot-frame {
+  margin: 18px 0 8px;
+  border: 1px solid rgba(196, 137, 74, 0.28);
+  background: #141416;
+  max-width: 420px;
+}
+.shot-frame img { width: 100%; height: auto; display: block; }
+.shot-frame figcaption {
+  padding: 10px 12px 12px;
+  color: rgba(244, 241, 234, 0.62);
+  font-size: 0.92rem;
+}

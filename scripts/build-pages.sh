@@ -27,6 +27,7 @@ tar -cf - \
   --exclude=./fetch_python.py \
   --exclude='__pycache__' \
   --exclude='*.pyc' \
+  --exclude='*.bak' \
   --exclude='*.md' \
   . | tar -xf - -C "$OUT"
 
@@ -34,7 +35,7 @@ tar -cf - \
 for f in CLAUDE.md render.yaml api docs keepalive; do
   if [ -e "$OUT/$f" ]; then echo "ERROR: $f quedó en $OUT" >&2; exit 1; fi
 done
-for f in index.html _headers 404.html; do
+for f in index.html _headers _redirects 404.html; do
   if [ ! -e "$OUT/$f" ]; then echo "ERROR: falta $OUT/$f" >&2; exit 1; fi
 done
 

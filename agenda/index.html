@@ -6,9 +6,9 @@
   <title>ETEMEN Agenda — Software de Gestión para tu Local</title>
   <meta name="description" content="ETEMEN Agenda es el sistema del local en Chile: agenda y reservas para salón, barbería, spa y taller; caja y stock para minimarket, ferretería y botillería. Prueba 14 días.">
   <meta name="theme-color" content="#0B0B0C">
-  <link rel="canonical" href="https://etemen.cl/nexo/">
+  <link rel="canonical" href="https://etemen.cl/agenda/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://etemen.cl/nexo/">
+  <meta property="og:url" content="https://etemen.cl/agenda/">
   <meta property="og:site_name" content="ETEMEN">
   <meta property="og:locale" content="es_CL">
   <meta property="og:title" content="ETEMEN Agenda — Software de Gestión para tu Local">
@@ -23,23 +23,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="/css/nexo-v7.css?v=3">
-  <link rel="stylesheet" href="/css/venta-v1.css" data-venta>
+  <link rel="stylesheet" href="/css/venta-v2.css" data-venta>
   <link rel="icon" href="/assets/logos/etemen-mark-v2.svg" type="image/svg+xml">
 </head>
 <body class="page-agenda">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a href="/nexo/" class="logo" aria-label="ETEMEN Agenda">
+      <a href="/agenda/" class="logo" aria-label="ETEMEN Agenda">
         <img class="logo-icon" src="/assets/logos/etemen-mark-v2.svg" alt="" width="28" height="28">
         <span class="logo-wordmark"><span class="name">ETEMEN</span><span class="tagline">Agenda</span></span>
       </a>
       <nav class="nav-links" aria-label="Principal">
-        <a href="/nexo/salones/">Salones</a>
+        <a href="/agenda/salones/">Salones</a>
         <a href="#flujo">Producto</a>
         <a href="#roi">Impacto</a>
         <a href="#precios">Precios</a>
-        <a href="/contacto/?producto=Nexo+Trial" class="nav-cta">Solicitar trial</a>
+        <a href="/contacto/?producto=Prueba+14+dias" class="nav-cta">Pedir prueba</a>
       </nav>
       <button class="nav-toggle" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -53,10 +53,10 @@
         <span class="eyebrow">ETEMEN Agenda</span>
         <h1>Agenda para tu salón.</h1>
         <p class="lead">Las clientas reservan solas, les llega el recordatorio por WhatsApp y la caja queda en el mismo sistema. También sirve para spa, barbería, taller y comercio.</p>
-        <p class="hero-price">Salones, spa y barbería: $35.000/mes · setup $100.000. Comercio: $19.900/mes · setup desde $39.000. IVA incluido · 14 días sin tarjeta.</p>
+        <p class="hero-price">Salones, spa y barbería: <strong>$35.000/mes</strong> · instalación inicial <strong>$100.000</strong>. Comercio: <strong>$19.900/mes</strong> · instalación desde <strong>$39.000</strong>. IVA incluido · 14 días sin tarjeta.</p>
         <div class="btn-row">
-          <a href="/nexo/salones/" class="btn btn-primary">Ver ETEMEN Salones</a>
-          <a href="/contacto/?producto=Nexo+Trial" class="btn btn-outline">Pedir prueba de 14 días</a>
+          <a href="/agenda/salones/" class="btn btn-primary">Ver ETEMEN Salones</a>
+          <a href="/contacto/?producto=Prueba+14+dias" class="btn btn-outline">Pedir prueba de 14 días</a>
         </div>
       </div>
     </section>
@@ -95,15 +95,15 @@
               <div class="price" data-panel-precio>$35.000/mes · setup $100.000 · IVA incluido · prueba 14 días</div>
             </div>
             <div class="rubro-header-actions">
-              <a class="btn btn-outline" data-panel-demo href="/nexo/salones/">Ver Demo</a>
-              <a class="btn btn-primary" data-panel-trial href="/contacto/?producto=Nexo+Trial">Pedir Trial</a>
-              <a class="btn btn-outline" data-panel-app hidden style="display:none;">App Prueba</a>
+              <a class="btn btn-outline" data-panel-demo href="/agenda/salones/">Ver demo</a>
+              <a class="btn btn-primary" data-panel-trial href="/contacto/?producto=Prueba+14+dias">Pedir prueba</a>
+              <a class="btn btn-outline" data-panel-app hidden style="display:none;">App de prueba</a>
             </div>
           </div>
 
           <div class="instrument-grid">
             <div class="agenda-board">
-              <div class="panel-title">Monitor Operativo <span class="status">LIVE</span></div>
+              <div class="panel-title">Monitor operativo <span class="status">En vivo</span></div>
               <div class="mock-agenda-row">
                 <div class="mock-agenda-time">09:00</div>
                 <div class="mock-agenda-card">
@@ -242,10 +242,10 @@
               <li>Servidor e Instancia Dedicada</li>
               <li>Soporte Técnico Local (Chile)</li>
             </ul>
-            <a class="btn btn-primary" href="/contacto/?producto=Nexo+Servicios" style="width:100%; margin-top:32px;">Solicitar prueba de 14 días</a>
+            <a class="btn btn-primary" href="/contacto/?producto=ETEMEN+Salones" style="width:100%; margin-top:32px;">Solicitar prueba de 14 días</a>
           </div>
 
-          <div class="price-card">
+          <div class="price-card" id="comercio">
             <h3 style="font-size:1.5rem;">ETEMEN Comercio</h3>
             <div class="amount">$19.900 <small>/ mes</small></div>
             <p style="color:var(--fg-dim); font-size:1.1rem;">Para Minimarkets, Ferreterías y Botillerías.</p>
@@ -258,7 +258,7 @@
               <li>Servidor e Instancia Dedicada</li>
               <li>Soporte Técnico Local (Chile)</li>
             </ul>
-            <a class="btn btn-outline" href="/contacto/?producto=Nexo+Comercio" style="width:100%; margin-top:32px;">Solicitar prueba de 14 días</a>
+            <a class="btn btn-outline" href="/contacto/?producto=ETEMEN+Comercio" style="width:100%; margin-top:32px;">Solicitar prueba de 14 días</a>
           </div>
 
         </div>
@@ -282,7 +282,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a href="/nexo/" class="logo" style="margin-bottom:16px;">
+          <a href="/agenda/" class="logo" style="margin-bottom:16px;">
             <img class="logo-icon" src="/assets/logos/etemen-mark-v2.svg" alt="" width="24" height="24">
             <span class="logo-wordmark"><span class="name">ETEMEN</span><span class="tagline">Agenda</span></span>
           </a>
@@ -290,21 +290,22 @@
         </div>
         <div>
           <h4>Producto</h4>
-          <a href="/nexo/">Características</a>
+          <a href="/agenda/">Características</a>
           <a href="#precios">Precios</a>
-          <a href="/contacto/?producto=Nexo+Trial">Solicitar trial</a>
+          <a href="/contacto/?producto=Prueba+14+dias">Pedir prueba gratis</a>
         </div>
         <div>
           <h4>Ecosistema ETEMEN</h4>
-          <a href="/">La Holding</a>
+          <a href="/">Inicio ETEMEN</a>
           <a href="/hojear/">Hojear</a>
           <a href="/indago/">indago</a>
         </div>
         <div>
           <h4>Soporte</h4>
-          <a href="/contacto/">Contacto Directo</a>
-          <a href="/portafolio/">Casos de Éxito</a>
-          <a href="https://stats.uptimerobot.com/z6bYAoGxq6" target="_blank" rel="noopener">Status del Sistema</a>
+          <a href="/contacto/">Contacto directo</a>
+          <a href="/portafolio/">Casos de éxito</a>
+          <a href="https://www.instagram.com/etemencl/" target="_blank" rel="noopener">Instagram @etemencl</a>
+          <a href="https://stats.uptimerobot.com/z6bYAoGxq6" target="_blank" rel="noopener">Estado del sistema</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -314,11 +315,11 @@
     </div>
   </footer>
 
-  <script src="/js/nexo-flujo.js?v=5"></script>
+  <script src="/js/nexo-flujo.js?v=6"></script>
   <script src="/js/nexo-stage.js?v=4"></script>
-  <script src="/js/site.js?v=5"></script>
+  <script src="/js/site.js?v=6"></script>
   <script src="/js/nexo-ai.js?v=1" defer></script>
-  <script src="/js/enki-float.js?v=1"></script>
+  <script src="/js/enki-float.js?v=2"></script>
 </body>
 </html>
 

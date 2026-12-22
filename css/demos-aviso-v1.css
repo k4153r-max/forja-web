@@ -1,18 +1,24 @@
-/* Aviso de demo en pausa. Archivo nuevo para no pelear con la caché de demos.css. */
-.reserva-pausa {
+/* Aviso de demo de muestra. Conserva .reserva-pausa por compatibilidad de caché. */
+.reserva-pausa,
+.demo-aviso {
   margin: 8px 0 28px;
-  padding: 18px 16px 20px;
+  padding: 20px 18px 22px;
   border: 1px solid var(--d-line, #eadfe3);
+  border-left: 3px solid var(--d-brand, #c2617a);
   background: var(--d-card, #fff);
+  border-radius: 4px;
 }
-.reserva-pausa h2 {
+.reserva-pausa h2,
+.demo-aviso h2 {
   font-family: var(--d-display, "Syne", sans-serif);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   line-height: 1.2;
   margin-bottom: 8px;
 }
-.reserva-pausa p {
+.reserva-pausa p,
+.demo-aviso p {
   color: var(--d-muted, #7a6a6e);
   margin-bottom: 10px;
 }
-.reserva-pausa .d-btn { margin-top: 4px; }
+.reserva-pausa .d-btn,
+.demo-aviso .d-btn { margin-top: 6px; }

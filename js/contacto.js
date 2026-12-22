@@ -2,18 +2,52 @@
   const SUCCESS = "Lo leemos y te escribimos en menos de 24 horas hábiles.";
   const PRODUCTOS = [
     "General",
-    "Nexo Trial",
-    "Nexo",
-    "Nexo Servicios",
-    "Nexo Taller",
-    "Nexo Comercio",
-    "Nexo Ferreteria",
-    "Nexo Almacen",
-    "Nexo Botilleria",
+    "Prueba 14 dias",
+    "ETEMEN Agenda",
+    "ETEMEN Salones",
+    "ETEMEN Taller",
+    "ETEMEN Comercio",
+    "ETEMEN Ferreteria",
+    "ETEMEN Almacen",
+    "ETEMEN Botilleria",
+    "Desarrollo Web",
     "Hojear",
-    "Hojear Plus",
     "indago",
   ];
+
+  /* Alias para compatibilidad con enlaces antiguos (?producto=Nexo...) */
+  const PRODUCTO_ALIAS = {
+    "Nexo Trial": "Prueba 14 dias",
+    "Prueba 14 días": "Prueba 14 dias",
+    "ETEMEN Trial": "Prueba 14 dias",
+    "Nexo": "ETEMEN Agenda",
+    "Nexo Servicios": "ETEMEN Salones",
+    "ETEMEN Servicios": "ETEMEN Salones",
+    "Nexo Taller": "ETEMEN Taller",
+    "Nexo Comercio": "ETEMEN Comercio",
+    "Nexo Ferreteria": "ETEMEN Ferreteria",
+    "ETEMEN Ferretería": "ETEMEN Ferreteria",
+    "Nexo Almacen": "ETEMEN Almacen",
+    "ETEMEN Almacén": "ETEMEN Almacen",
+    "ETEMEN Minimarket": "ETEMEN Almacen",
+    "Nexo Botilleria": "ETEMEN Botilleria",
+    "ETEMEN Botillería": "ETEMEN Botilleria",
+    "Hojear Plus": "Hojear",
+  };
+
+  /* Mapa nuevo -> antiguo para no romper el Worker etemen-contacto si el sitio
+     se publica antes de desplegar api/src/index.js. El Worker actualizado acepta ambos. */
+  const API_PRODUCTO_MAP = {
+    "Prueba 14 dias": "Nexo Trial",
+    "ETEMEN Agenda": "Nexo",
+    "ETEMEN Salones": "Nexo Servicios",
+    "ETEMEN Taller": "Nexo Taller",
+    "ETEMEN Comercio": "Nexo Comercio",
+    "ETEMEN Ferreteria": "Nexo Ferreteria",
+    "ETEMEN Almacen": "Nexo Almacen",
+    "ETEMEN Botilleria": "Nexo Botilleria",
+    "Desarrollo Web": "General",
+  };
 
   const params = new URLSearchParams(location.search);
   const source = params.get("src") || params.get("utm_source") || params.get("ref") || "directo";
@@ -25,6 +59,19 @@
       .replace(/^-+|-+$/g, "")
       .slice(0, 40) || "na";
   }
+
+  function resolveProducto(raw) {
+    const clean = String(raw || "").replace(/\+/g, " ").trim();
+    if (!clean) return "";
+    if (PRODUCTOS.includes(clean)) return clean;
+    if (PRODUCTO_ALIAS[clean]) return PRODUCTO_ALIAS[clean];
+    const lower = clean.toLowerCase();
+    const aliasKey = Object.keys(PRODUCTO_ALIAS).find((k) => k.toLowerCase() === lower);
+    if (aliasKey) return PRODUCTO_ALIAS[aliasKey];
+    const direct = PRODUCTOS.find((p) => p.toLowerCase() === lower);
+    return direct || clean;
+  }
+
   if (params.get("enviado") === "1") {
     const card = document.querySelector(".contact-card");
     if (card) {
@@ -39,17 +86,16 @@
   const productoSel = form.querySelector("[name=producto]");
   const rubroSel = form.querySelector("[name=rubro]");
   if (productoSel && params.get("producto")) {
-    const want = params.get("producto").replace(/\+/g, " ");
+    const want = resolveProducto(params.get("producto"));
     const match = Array.from(productoSel.options).find((o) => o.value === want);
     if (match) productoSel.value = match.value;
   }
   if (rubroSel && params.get("rubro")) {
-    const want = params.get("rubro").replace(/\+/g, " ");
+    const want = params.get("rubro").replace(/\+/g, " ").trim();
     const opt = Array.from(rubroSel.options).find((o) => o.value === want);
     if (opt) rubroSel.value = opt.value;
   }
 
-  const box = form.parentElement;
   const err = document.createElement("p");
   err.className = "form-error";
   err.hidden = true;
@@ -69,7 +115,13 @@
 
     const data = new FormData(form);
     const telefono = String(data.get("telefono") || "").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
+    const productoElegido = resolveProducto(data.get("producto") || "General") || "General";
+    const productoApi = API_PRODUCTO_MAP[productoElegido] || productoElegido;
+
     let mensaje = String(data.get("mensaje") || "").trim();
+    if (productoElegido === "Desarrollo Web" && mensaje && !/^\[Desarrollo Web\]/i.test(mensaje)) {
+      mensaje = ("[Desarrollo Web] " + mensaje).slice(0, 4000);
+    }
     if (telefono) {
       const nota = "Teléfono o WhatsApp: " + telefono;
       mensaje = (mensaje ? mensaje + "\n\n" + nota : nota).slice(0, 4000);
@@ -79,7 +131,7 @@
       correo: String(data.get("correo") || data.get("email") || "").trim(),
       empresa: String(data.get("empresa") || "").trim(),
       rubro: String(data.get("rubro") || "").trim(),
-      producto: String(data.get("producto") || "General").trim(),
+      producto: productoApi,
       mensaje,
       empresa_web: String(data.get("empresa_web") || ""),
       "cf-turnstile-response": String(data.get("cf-turnstile-response") || ""),
@@ -92,7 +144,7 @@
         body: JSON.stringify(payload),
       });
       if (res.status === 201) {
-        var eventPath = "/contacto-evento/" + slug(payload.producto) + "/" + slug(source);
+        var eventPath = "/contacto-evento/" + slug(productoElegido) + "/" + slug(source);
         if (window.etemenVisitas && typeof window.etemenVisitas.ping === "function") {
           window.etemenVisitas.ping({ kind: "page", path: eventPath, force: true }).catch(function () {});
         } else {
