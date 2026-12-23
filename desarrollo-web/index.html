@@ -5,130 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Desarrollo Web y Sistemas a Medida | ETEMEN</title>
   <meta name="description" content="Diseño y desarrollo web en Chile: landing pages desde $280.000, sitios corporativos desde $550.000, tiendas desde $600.000 y plataformas a medida desde $3.000.000, IVA incluido.">
+  <meta name="theme-color" content="#0B0B0C">
   <link rel="canonical" href="https://etemen.cl/desarrollo-web/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://etemen.cl/desarrollo-web/">
+  <meta property="og:site_name" content="ETEMEN">
+  <meta property="og:locale" content="es_CL">
   <meta property="og:title" content="Desarrollo Web a Medida | ETEMEN">
   <meta property="og:description" content="Landing pages desde $280.000, sitios corporativos desde $550.000 y proyectos a medida con alcance y precio claros. IVA incluido.">
   <meta property="og:image" content="https://etemen.cl/assets/og/etemen-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  
-  <!-- Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="/css/desarrollo-web-v2.css">
-  
-  <!-- Favicon -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,600;62,800;100,400;100,600;100,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/main-v10.css">
+  <link rel="stylesheet" href="/css/venta-v3.css" data-venta>
+  <link rel="stylesheet" href="/css/desarrollo-web-v3.css">
+
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 </head>
 <body>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- HUD Navigation -->
-  <header class="cyber-nav">
-    <div class="wrap cyber-nav-inner">
-      <a href="/" class="cyber-logo" target="_blank" rel="noopener" title="Volver a ETEMEN Home">
-        <div class="cyber-logo-mark">E</div>
-        <div class="cyber-logo-text">
-          <span class="cyber-logo-title">ETEMEN</span>
-          <span class="cyber-logo-sub">WEB LAB // 02</span>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo" aria-label="ETEMEN">
+        <img class="logo-icon" src="/assets/logos/etemen-mark-v2.svg" alt="" width="28" height="28">
+        <div class="logo-wordmark">
+          <span class="name">ETEMEN</span>
+          <span class="tagline">Fundamento</span>
         </div>
       </a>
-
-      <div class="cyber-nav-status">
-        <div class="hud-pill">
-          <span class="hud-dot"></span>
-          <span>ESTUDIO EN VIVO // CHILE</span>
-        </div>
-        <div class="hud-pill" style="color: var(--neon-purple); border-color: rgba(157, 78, 221, 0.3);">
-          <span>PING: 14ms</span>
-        </div>
-      </div>
-
-      <a href="#cotizador" class="cyber-nav-cta">
-        ⚡ INICIAR PROYECTO
-      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/agenda/">ETEMEN Agenda</a>
+        <a href="/agenda/salones/">Salones</a>
+        <a href="/portafolio/">Portafolio</a>
+        <a href="/indago/">indago</a>
+        <a href="/hojear/">Hojear</a>
+        <a href="/contacto/" class="nav-cta">Contacto</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- Hero Section -->
-    <section class="cyber-hero">
+    <section class="dw-hero">
       <div class="wrap">
-        <div class="cyber-badge">
-          <span>❖ INGENIERÍA DIGITAL & DESARROLLO A MEDIDA</span>
-        </div>
-
-        <h1 class="cyber-title">
-          Construimos sitios web que
-          <span class="cyber-title-gradient cyber-title-glow">SITIOS, TIENDAS Y SISTEMAS A MEDIDA</span>
-        </h1>
-
-        <p class="cyber-lead">
-          Diseñamos y desarrollamos experiencias digitales para negocios en Chile. Definimos alcance, precio y entregables antes de empezar; tú mantienes el control del proyecto y de tus accesos.
-        </p>
-
-        <!-- Metric HUD Cards -->
-        <div class="hud-metrics-grid">
-          <div class="hud-metric-card">
-            <div class="hud-metric-val">01</div>
-            <div class="hud-metric-label">Alcance por escrito</div>
+        <div class="dw-hero-frame">
+          <div class="dw-hero-meta">
+            <span>ETEMEN · Desarrollo web a medida</span>
+            <span>Chile · Alcance y precio por escrito</span>
           </div>
-          <div class="hud-metric-card">
-            <div class="hud-metric-val">CLP</div>
-            <div class="hud-metric-label">Precios de partida visibles</div>
+
+          <p class="eyebrow">Ingeniería digital y desarrollo a medida</p>
+
+          <h1 class="dw-title">Sitios, tiendas y sistemas web a medida para tu negocio.</h1>
+
+          <p class="dw-lead">
+            Diseñamos y desarrollamos experiencias digitales para negocios en Chile. Definimos alcance, precio y entregables antes de empezar; tú mantienes el control del proyecto y de tus accesos.
+          </p>
+
+          <p class="dw-price-note">
+            Landing pages <strong>desde $280.000</strong> · sitios corporativos <strong>desde $550.000</strong> · tiendas online <strong>desde $600.000</strong> (IVA incluido).
+          </p>
+
+          <div class="btn-row">
+            <a href="#cotizador" class="btn btn-primary">Estimar mi proyecto</a>
+            <a href="https://wa.me/56994782026?text=Hola%20ETEMEN%2C%20quiero%20cotizar%20un%20sitio%20o%20sistema%20web%20a%20medida." target="_blank" rel="noopener" class="btn btn-wa">Escribir por WhatsApp</a>
+            <a href="#portafolio" class="btn btn-ghost">Ver trabajos en producción</a>
           </div>
-          <div class="hud-metric-card">
-            <div class="hud-metric-val">SEO</div>
-            <div class="hud-metric-label">Base técnica considerada</div>
-          </div>
-          <div class="hud-metric-card">
-            <div class="hud-metric-val">QA</div>
-            <div class="hud-metric-label">Revisión antes de entregar</div>
+
+          <div class="hud-metrics-grid">
+            <div class="hud-metric-card">
+              <div class="hud-metric-val">01</div>
+              <div class="hud-metric-label">Alcance por escrito</div>
+            </div>
+            <div class="hud-metric-card">
+              <div class="hud-metric-val">CLP</div>
+              <div class="hud-metric-label">Precios de partida visibles</div>
+            </div>
+            <div class="hud-metric-card">
+              <div class="hud-metric-val">SEO</div>
+              <div class="hud-metric-label">Base técnica considerada</div>
+            </div>
+            <div class="hud-metric-card">
+              <div class="hud-metric-val">QA</div>
+              <div class="hud-metric-label">Revisión antes de entregar</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Matrix of Works Showcase -->
     <section class="showcase-section" id="portafolio">
       <div class="wrap">
         <div class="section-cyber-head">
           <div>
-            <span class="cyber-tag">// 01. MATRIX DE TRABAJOS Y SISTEMAS EN PRODUCCIÓN</span>
-            <h2 class="cyber-h2">Explora la evidencia en vivo.</h2>
+            <p class="sheet-num">01 / Trabajos y sistemas en producción</p>
+            <p class="eyebrow">Evidencia en vivo</p>
+            <h2>Proyectos que ya operan.</h2>
           </div>
 
-          <div class="cyber-filter-bar">
-            <button class="cyber-filter-btn active" data-filter="all">TODOS</button>
-            <button class="cyber-filter-btn" data-filter="ecommerce">E-COMMERCE & PAGOS</button>
-            <button class="cyber-filter-btn" data-filter="corporate">CORPORATIVOS & SERVICIOS</button>
-            <button class="cyber-filter-btn" data-filter="platform">PLATAFORMAS & DATA</button>
+          <div class="cyber-filter-bar" role="group" aria-label="Filtrar trabajos por categoría">
+            <button type="button" class="cyber-filter-btn active" data-filter="all">Todos</button>
+            <button type="button" class="cyber-filter-btn" data-filter="ecommerce">E-Commerce y pagos</button>
+            <button type="button" class="cyber-filter-btn" data-filter="corporate">Corporativos y servicios</button>
+            <button type="button" class="cyber-filter-btn" data-filter="platform">Plataformas y datos</button>
           </div>
         </div>
 
         <div class="cyber-grid">
 
-          <!-- Card 1: Ysabel Aragon -->
           <article class="cyber-card" data-category="corporate">
             <div class="cyber-card-header">
-              <div class="cyber-card-dots"><span></span><span></span><span></span></div>
-              <div class="cyber-card-url">ysabelaragon.cl</div>
-              <div class="cyber-card-score">EN PRODUCCIÓN</div>
+              <div class="cyber-card-url">ysabelaragonnw.cl</div>
+              <div class="cyber-card-score">En producción</div>
             </div>
             <div class="cyber-card-preview">
-              <span class="cyber-card-badge-top">SALÓN LUXURY // WEBPAY + AGENDA</span>
-              <img src="/assets/logo_ysabel_aragon_nw.jpg" alt="Ysabel Aragón NW Preview" onerror="this.src='/assets/portfolio/ysabel-og.jpg'">
+              <span class="cyber-card-badge-top">Salón · Webpay + Agenda</span>
+              <img src="/assets/logo_ysabel_aragon_nw.jpg" alt="Ysabel Aragón NW" onerror="this.src='/assets/portfolio/ysabel-og.jpg'">
             </div>
             <div class="cyber-card-body">
-              <span class="cyber-card-category">Salón de Belleza & Estética</span>
+              <span class="cyber-card-category">Salón de belleza y estética</span>
               <h3 class="cyber-card-title">Ysabel Aragón NW</h3>
-              <p class="cyber-card-desc">Plataforma web de alta gama para salón de belleza en Puente Alto. Integra sistema de reserva de citas en línea, catálogo de servicios, pagos Webpay y confirmación por WhatsApp.</p>
+              <p class="cyber-card-desc">Plataforma web para salón de belleza en Puente Alto. Integra sistema de reserva de citas en línea, catálogo de servicios, pagos Webpay y confirmación por WhatsApp.</p>
               <div class="cyber-card-tech">
                 <span class="tech-tag">HTML/CSS Cimientos</span>
                 <span class="tech-tag">ETEMEN Agenda</span>
@@ -136,112 +140,105 @@
                 <span class="tech-tag">WhatsApp API</span>
               </div>
               <div class="cyber-card-actions">
-                <a href="/portafolio/ysabel-aragon-nw/" class="cyber-btn cyber-btn-primary" target="_blank">Ver Caso Completo →</a>
+                <a href="/portafolio/ysabel-aragon-nw/" class="cyber-btn">Ver caso completo →</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 3: ETEMEN Agenda OS -->
           <article class="cyber-card" data-category="platform">
             <div class="cyber-card-header">
-              <div class="cyber-card-dots"><span></span><span></span><span></span></div>
-              <div class="cyber-card-url">etemen.cl</div>
-              <div class="cyber-card-score">EN PRODUCCIÓN</div>
+              <div class="cyber-card-url">etemen.cl/agenda</div>
+              <div class="cyber-card-score">En producción</div>
             </div>
             <div class="cyber-card-preview">
-              <span class="cyber-card-badge-top">SISTEMA POS & COMERCIO</span>
-              <img src="/assets/og/etemen-agenda-og.jpg" alt="ETEMEN Agenda" onerror="this.src='/assets/og/etemen-og.jpg'">
+              <span class="cyber-card-badge-top">Sistema POS y comercio</span>
+              <img src="/assets/og/etemen-agenda-og.jpg" alt="ETEMEN Comercio" onerror="this.src='/assets/og/etemen-og.jpg'">
             </div>
             <div class="cyber-card-body">
-              <span class="cyber-card-category">Sistema de Gestión & POS</span>
-              <h3 class="cyber-card-title">ETEMEN Comercio // Libro de Caja</h3>
-              <p class="cyber-card-desc">Software táctil para comercios, barberías, talleres y ferreterías. Diseño con concepto "Libro de Caja" retro-contable, simulador de boleta física y control de stock local.</p>
+              <span class="cyber-card-category">Sistema de gestión y POS</span>
+              <h3 class="cyber-card-title">ETEMEN Comercio · Libro de Caja</h3>
+              <p class="cyber-card-desc">Software táctil para comercios, barberías, talleres y ferreterías. Diseño con concepto "Libro de Caja", simulador de boleta y control de stock local.</p>
               <div class="cyber-card-tech">
-                <span class="tech-tag">Vanilla JS OS</span>
+                <span class="tech-tag">Vanilla JS</span>
                 <span class="tech-tag">POS Touch</span>
                 <span class="tech-tag">Calculadora ROI</span>
                 <span class="tech-tag">PWA</span>
               </div>
               <div class="cyber-card-actions">
-                <a href="/agenda/" class="cyber-btn cyber-btn-primary" target="_blank">Explorar ETEMEN Comercio →</a>
+                <a href="/agenda/" class="cyber-btn">Explorar ETEMEN Comercio →</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 4: indago.cl -->
           <article class="cyber-card" data-category="platform">
             <div class="cyber-card-header">
-              <div class="cyber-card-dots"><span></span><span></span><span></span></div>
               <div class="cyber-card-url">indago.cl</div>
-              <div class="cyber-card-score">EN PRODUCCIÓN</div>
+              <div class="cyber-card-score">En producción</div>
             </div>
             <div class="cyber-card-preview">
-              <span class="cyber-card-badge-top">ENGINE & INFRAESTRUCTURA</span>
-              <img src="/assets/logo_indago.jpg" alt="indago Preview" onerror="this.src='/assets/portfolio/indago-og.jpg'">
+              <span class="cyber-card-badge-top">Motor de datos</span>
+              <img src="/assets/logo_indago.jpg" alt="indago" onerror="this.src='/assets/portfolio/indago-og.jpg'">
             </div>
             <div class="cyber-card-body">
-              <span class="cyber-card-category">Infraestructura & Motor de Datos</span>
-              <h3 class="cyber-card-title">indago Network</h3>
-              <p class="cyber-card-desc">Sitio institucional de indago, plataforma de monitoreo y análisis de activos. Interfaz minimalista ultra veloz con arquitectura estática y microservicios backend.</p>
+              <span class="cyber-card-category">Infraestructura y motor de datos</span>
+              <h3 class="cyber-card-title">indago</h3>
+              <p class="cyber-card-desc">Sitio y plataforma de seguimiento y comparación de precios en Chile. Interfaz limpia y rápida con arquitectura estática y microservicios backend.</p>
               <div class="cyber-card-tech">
                 <span class="tech-tag">FastAPI</span>
                 <span class="tech-tag">SQLite / D1</span>
                 <span class="tech-tag">Workers Edge</span>
               </div>
               <div class="cyber-card-actions">
-                <a href="/indago/" class="cyber-btn cyber-btn-primary" target="_blank">Ver Detalles →</a>
+                <a href="/indago/" class="cyber-btn">Ver detalles →</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 5: Hojear -->
           <article class="cyber-card" data-category="corporate">
             <div class="cyber-card-header">
-              <div class="cyber-card-dots"><span></span><span></span><span></span></div>
               <div class="cyber-card-url">etemen.cl/hojear</div>
-              <div class="cyber-card-score">EN PRODUCCIÓN</div>
+              <div class="cyber-card-score">En producción</div>
             </div>
             <div class="cyber-card-preview">
-              <span class="cyber-card-badge-top">BIBLIOTECA DIGITAL & LECTOR ZEN</span>
-              <img src="/assets/logo_hojear.jpg" alt="Hojear Preview" onerror="this.src='/assets/logos/hojear-icon.jpg'">
+              <span class="cyber-card-badge-top">Biblioteca digital y lector</span>
+              <img src="/assets/logo_hojear.jpg" alt="Hojear" onerror="this.src='/assets/logos/hojear-icon.jpg'">
             </div>
             <div class="cyber-card-body">
-              <span class="cyber-card-category">Aplicación Web Editorial</span>
-              <h3 class="cyber-card-title">Hojear // Lector Editorial</h3>
-              <p class="cyber-card-desc">Plataforma de lectura digital sin distracciones con más de 228 obras clásicas de la literatura en dominio público, modo Zen inmersivo y reproductor de audio sincronizado.</p>
+              <span class="cyber-card-category">Aplicación web editorial</span>
+              <h3 class="cyber-card-title">Hojear · Lector Editorial</h3>
+              <p class="cyber-card-desc">Plataforma de lectura digital sin distracciones con más de 230 obras clásicas de la literatura en dominio público, modo Zen inmersivo y reproductor de audio sincronizado.</p>
               <div class="cyber-card-tech">
                 <span class="tech-tag">Papel Marfil UI</span>
                 <span class="tech-tag">Audio Engine</span>
-                <span class="tech-tag">Modo Zen F</span>
+                <span class="tech-tag">Modo Zen</span>
               </div>
               <div class="cyber-card-actions">
-                <a href="/hojear/" class="cyber-btn cyber-btn-primary" target="_blank">Abrir Lector →</a>
+                <a href="/hojear/" class="cyber-btn">Abrir lector →</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 6: E-Commerce & Retail Custom -->
           <article class="cyber-card" data-category="ecommerce">
             <div class="cyber-card-header">
-              <div class="cyber-card-dots"><span></span><span></span><span></span></div>
               <div class="cyber-card-url">etemen.cl/contacto</div>
-              <div class="cyber-card-score">EN PRODUCCIÓN</div>
+              <div class="cyber-card-score">A medida</div>
             </div>
             <div class="cyber-card-preview">
-              <span class="cyber-card-badge-top">TIENDAS ONLINE // WEBPAY + MERCADO PAGO</span>
-              <img src="/assets/demos/almacen.jpg" alt="E-Commerce Custom Preview" onerror="this.src='/assets/demos/botilleria.jpg'">
+              <span class="cyber-card-badge-top">Tiendas online · Webpay + Mercado Pago</span>
+              <img src="/assets/demos/almacen.jpg" alt="Tiendas a medida para Chile" onerror="this.src='/assets/demos/botilleria.jpg'">
             </div>
             <div class="cyber-card-body">
-              <span class="cyber-card-category">E-Commerce & Ventas Online</span>
-              <h3 class="cyber-card-title">Tiendas a Medida para Chile</h3>
-              <p class="cyber-card-desc">Desarrollamos tiendas virtuales optimizadas para el mercado chileno. Carrito fluido sin pasos innecesarios, integración nativa con Webpay Plus, Mercado Pago, Khipu y despacho automático.</p>
+              <span class="cyber-card-category">E-Commerce y ventas online</span>
+              <h3 class="cyber-card-title">Tiendas a medida para Chile</h3>
+              <p class="cyber-card-desc">Desarrollamos tiendas virtuales pensadas para el mercado chileno. Carrito fluido sin pasos innecesarios, integración con Webpay Plus, Mercado Pago, Khipu y alertas por WhatsApp.</p>
               <div class="cyber-card-tech">
                 <span class="tech-tag">Webpay Plus</span>
                 <span class="tech-tag">Mercado Pago</span>
-                <span class="tech-tag">Catálogo Rápido</span>
+                <span class="tech-tag">Khipu</span>
+                <span class="tech-tag">WhatsApp</span>
               </div>
               <div class="cyber-card-actions">
-                <a href="#cotizador" class="cyber-btn cyber-btn-primary">Cotizar mi Tienda →</a>
+                <a href="#cotizador" class="cyber-btn">Cotizar tienda online →</a>
               </div>
             </div>
           </article>
@@ -250,14 +247,14 @@
       </div>
     </section>
 
-    <!-- Architecture & Comparison Section -->
     <section class="specs-section">
       <div class="wrap">
-        <span class="cyber-tag">// 02. ALCANCE Y CONDICIONES</span>
-        <h2 class="cyber-h2">Sabes qué incluye antes de contratar.</h2>
-        <p style="color: var(--text-muted); margin-top: 10px; max-width: 700px;">
-          Cada proyecto se cotiza por alcance. Los resultados de rendimiento se miden en la página entregada y dependen del contenido, los dispositivos y los servicios externos utilizados.
-        </p>
+        <div class="section-head">
+          <p class="sheet-num">02 / Alcance y condiciones</p>
+          <p class="eyebrow">Sin letra chica</p>
+          <h2>Sabes qué incluye antes de contratar.</h2>
+          <p class="lead">Cada proyecto se cotiza por alcance. Los resultados de rendimiento se miden en la página entregada y dependen del contenido, los dispositivos y los servicios externos utilizados.</p>
+        </div>
 
         <div class="comparison-box">
           <p>La propuesta deja por escrito:</p>
@@ -271,26 +268,25 @@
       </div>
     </section>
 
-    <!-- Terminal Project Builder & Estimator -->
     <section class="calculator-section" id="cotizador">
       <div class="wrap">
-        <span class="cyber-tag">// 03. ESTIMADOR DE PARTIDA</span>
-        <h2 class="cyber-h2">Elige el tipo de proyecto y sus módulos.</h2>
+        <div class="section-head">
+          <p class="sheet-num">03 / Estimador de partida</p>
+          <p class="eyebrow">Cotización referencial</p>
+          <h2>Elige el tipo de proyecto y sus módulos.</h2>
+        </div>
 
-        <div class="cyber-terminal" style="margin-top: 32px;">
+        <div class="cyber-terminal">
           <div class="terminal-header">
-            <div class="terminal-title">
-              <span>❖ ETEMEN_PROJECT_BUILDER_V2.EXE</span>
-            </div>
-            <div class="cyber-card-url" style="color: var(--neon-cyan);">MODO: INTERACTIVO</div>
+            <div class="terminal-title">Estimador de proyecto web · ETEMEN</div>
+            <div class="terminal-meta">Valores en CLP · IVA incluido</div>
           </div>
 
           <div class="terminal-body">
             <div class="terminal-form">
 
-              <!-- Step 1: Project Type -->
               <div>
-                <label class="form-group-label">1. Selecciona el Tipo de Proyecto Web:</label>
+                <span class="form-group-label">1. Selecciona el tipo de proyecto web:</span>
                 <div class="option-cards">
                   <label class="option-card">
                     <input type="radio" name="project_type" data-price="280000" data-days="5" data-label="Landing Page" checked>
@@ -326,15 +322,14 @@
                 </div>
               </div>
 
-              <!-- Step 2: Extra Modules -->
               <div>
-                <label class="form-group-label">2. Agrega Módulos Tácticos Adicionales:</label>
+                <span class="form-group-label">2. Agrega módulos adicionales:</span>
                 <div class="option-cards">
                   <label class="option-card">
                     <input type="checkbox" name="features" data-price="60000" data-days="1" data-label="Pagos Webpay/MercadoPago">
                     <span class="option-card-label">
-                      <span class="option-card-title">Pasarela de Pagos</span>
-                      <span class="option-card-desc">Integración directa de cobros online Chile.</span>
+                      <span class="option-card-title">Pasarela de pagos</span>
+                      <span class="option-card-desc">Integración directa de cobros online en Chile.</span>
                     </span>
                   </label>
 
@@ -349,16 +344,15 @@
                   <label class="option-card">
                     <input type="checkbox" name="features" data-price="40000" data-days="1" data-label="Diseño 3D / Futurista">
                     <span class="option-card-label">
-                      <span class="option-card-title">Efectos & Micro-Interacciones 3D</span>
-                      <span class="option-card-desc">Animaciones fluidas 60fps de impacto.</span>
+                      <span class="option-card-title">Microinteracciones y animación</span>
+                      <span class="option-card-desc">Transiciones fluidas pensadas para destacar tu marca.</span>
                     </span>
                   </label>
                 </div>
               </div>
 
-              <!-- Step 3: Priority -->
               <div>
-                <label class="form-group-label">3. Prioridad de Entrega:</label>
+                <span class="form-group-label">3. Prioridad de entrega:</span>
                 <div class="option-cards">
                   <label class="option-card">
                     <input type="radio" name="timeline" data-multiplier="1.0" checked>
@@ -380,12 +374,11 @@
 
             </div>
 
-            <!-- Result Panel Sidebar -->
             <div class="terminal-result-panel">
               <div>
-                <div class="terminal-result-header">// ESTIMACIÓN DE PARTIDA · IVA INCLUIDO</div>
+                <div class="terminal-result-header">Estimación de partida · IVA incluido</div>
                 <div class="terminal-price-big" id="est-price-val">Desde $280.000</div>
-                <div class="terminal-price-sub">⚡ Plazo estimado: <span id="est-time-val">5–8 Días Hábiles</span></div>
+                <div class="terminal-price-sub">Plazo estimado: <span id="est-time-val">5–8 Días Hábiles</span></div>
 
                 <ul class="terminal-summary-list" id="est-summary-items">
                   <!-- Dynamically injected -->
@@ -394,8 +387,8 @@
               </div>
 
               <div>
-                <a id="est-submit-btn" href="#" target="_blank" class="terminal-action-btn">
-                  <span>⚡ ENVIAR BRIEF A WHATSAPP →</span>
+                <a id="est-submit-btn" href="https://wa.me/56994782026" target="_blank" rel="noopener" class="terminal-action-btn">
+                  <span>ENVIAR BRIEF A WHATSAPP →</span>
                 </a>
               </div>
             </div>
@@ -406,21 +399,49 @@
     </section>
   </main>
 
-  <!-- Cyber Footer -->
-  <footer class="cyber-footer">
-    <div class="wrap cyber-footer-inner">
-      <div>
-        <strong style="color:#fff;">ETEMEN ARCHITECTURE & SOFTWARE LAB</strong> — Santiago de Chile
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="logo" aria-label="ETEMEN">
+            <img class="logo-icon" src="/assets/logos/etemen-mark-v2.svg" alt="" width="28" height="28">
+            <div class="logo-wordmark"><span class="name">ETEMEN</span></div>
+          </a>
+          <p>Del Etemenanki: la casa del fundamento del cielo y la tierra. Empresa que construye y opera productos digitales en Chile.</p>
+        </div>
+        <div>
+          <h4>Productos</h4>
+          <a href="/agenda/">ETEMEN Agenda</a>
+          <a href="/hojear/">Hojear</a>
+          <a href="/indago/">indago</a>
+        </div>
+        <div>
+          <h4>ETEMEN por rubro</h4>
+          <a href="/agenda/salones/">Salones</a>
+          <a href="/agenda/barberias/">Barberías</a>
+          <a href="/agenda/talleres/">Talleres</a>
+          <a href="/agenda/ferreterias/">Ferreterías</a>
+          <a href="/agenda/minimarkets/">Minimarkets</a>
+          <a href="/agenda/botillerias/">Botillerías</a>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <a href="/portafolio/">Portafolio</a>
+          <a href="/contacto/">Contacto</a>
+          <a href="mailto:hola@etemen.cl">hola@etemen.cl</a>
+          <a href="https://www.instagram.com/etemencl/" target="_blank" rel="noopener">Instagram @etemencl</a>
+          <a href="https://stats.uptimerobot.com/z6bYAoGxq6" target="_blank" rel="noopener">Estado del sistema</a>
+        </div>
       </div>
-      <div>
-        <span>Canal Oficial: <a href="mailto:hola@etemen.cl" style="color:var(--neon-cyan);">hola@etemen.cl</a> · <a href="https://www.instagram.com/etemencl/" target="_blank" rel="noopener" style="color:var(--neon-cyan);">Instagram @etemencl</a></span>
+      <div class="footer-bottom">
+        <span>© <span id="y"></span> ETEMEN · Chile</span>
+        <span>Agenda disponible · indago funcionando · Hojear gratis</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <script src="/js/site.js?v=7"></script>
   <script src="/js/desarrollo-web.js?v=2"></script>
-
   <script src="/js/enki-float.js?v=2"></script>
 </body>
 </html>

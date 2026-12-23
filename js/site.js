@@ -39,7 +39,7 @@ var ETEMEN_WHATSAPP = "";
   if (!document.querySelector('link[data-venta]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "/css/venta-v2.css";
+    css.href = "/css/venta-v3.css";
     css.setAttribute("data-venta", "");
     document.head.appendChild(css);
   }
