@@ -237,7 +237,7 @@ function initEstimatorCalculator() {
 Entiendo que el alcance y el precio final se confirman en una propuesta.`;
 
     const encodedMsg = encodeURIComponent(msg);
-    submitBtn.href = `https://wa.me/56994782026?text=${encodedMsg}`;
+    submitBtn.href = `https://wa.me/56940757794?text=${encodedMsg}`;
   }
 
   typeInputs.forEach(i => i.addEventListener('change', calculate));
