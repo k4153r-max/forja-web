@@ -3,7 +3,7 @@
     salon: {
       titulo: "Salones & Spas",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000",
       demo: "/demos/luna/",
       trial: "/contacto/?producto=ETEMEN+Salones&rubro=Sal%C3%B3n",
       app: null,
@@ -18,7 +18,7 @@
     barberia: {
       titulo: "Barberías",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000",
       demo: "/demos/atelier/",
       trial: "/contacto/?producto=ETEMEN+Salones&rubro=Barber%C3%ADa",
       app: null,
@@ -33,7 +33,7 @@
     taller: {
       titulo: "Talleres Mecánicos",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000 · IVA incluido",
+      precio: "$35.000/mes · setup $100.000",
       demo: "/demos/taller/",
       trial: "/contacto/?producto=ETEMEN+Taller&rubro=Taller",
       app: null,
@@ -48,7 +48,7 @@
     ferreteria: {
       titulo: "Ferreterías",
       familia: "ETEMEN Comercio",
-      precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
+      precio: "$19.900/mes · setup desde $39.000",
       demo: "/demos/ferreteria/",
       trial: "/contacto/?producto=ETEMEN+Ferreteria&rubro=Ferreter%C3%ADa",
       app: null,
@@ -63,7 +63,7 @@
     minimarket: {
       titulo: "Minimarkets & Almacenes",
       familia: "ETEMEN Comercio",
-      precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
+      precio: "$19.900/mes · setup desde $39.000",
       demo: "/demos/almacen/",
       trial: "/contacto/?producto=ETEMEN+Almacen&rubro=Minimarket",
       app: null,
@@ -78,7 +78,7 @@
     botilleria: {
       titulo: "Botillerías",
       familia: "ETEMEN Comercio",
-      precio: "$19.900/mes · setup desde $39.000 · IVA incluido",
+      precio: "$19.900/mes · setup desde $39.000",
       demo: "/demos/botilleria/",
       trial: "/contacto/?producto=ETEMEN+Botilleria&rubro=Botiller%C3%ADa",
       app: null,

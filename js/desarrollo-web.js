@@ -225,7 +225,6 @@ function initEstimatorCalculator() {
     if (selectedFeatures.length) {
       html += `<li><span>Módulos:</span> <span>${selectedFeatures.length} Seleccionados</span></li>`;
     }
-    html += `<li><span>Impuestos:</span> <span>IVA incluido</span></li>`;
     html += `<li><span>Precio:</span> <span>De partida; sujeto a alcance</span></li>`;
     summaryElem.innerHTML = html;
 
