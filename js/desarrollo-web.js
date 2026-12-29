@@ -182,7 +182,7 @@ function initEstimatorCalculator() {
   if (!priceElem || !submitBtn) return;
 
   function calculate() {
-    let basePrice = 280000; // CLP base
+    let basePrice = 120000; // CLP base
     let days = 5;
     let selectedTypeLabel = 'Landing Page';
     let selectedFeatures = [];
