@@ -3,7 +3,7 @@
     salon: {
       titulo: "Salones & Spas",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000",
+      precio: "$35.000/mes · sin costo de instalación",
       demo: "/demos/luna/",
       trial: "/contacto/?producto=ETEMEN+Salones&rubro=Sal%C3%B3n",
       app: null,
@@ -18,7 +18,7 @@
     barberia: {
       titulo: "Barberías",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000",
+      precio: "$35.000/mes · sin costo de instalación",
       demo: "/demos/atelier/",
       trial: "/contacto/?producto=ETEMEN+Salones&rubro=Barber%C3%ADa",
       app: null,
@@ -33,7 +33,7 @@
     taller: {
       titulo: "Talleres Mecánicos",
       familia: "ETEMEN Agenda",
-      precio: "$35.000/mes · setup $100.000",
+      precio: "$35.000/mes · sin costo de instalación",
       demo: "/demos/taller/",
       trial: "/contacto/?producto=ETEMEN+Taller&rubro=Taller",
       app: null,
